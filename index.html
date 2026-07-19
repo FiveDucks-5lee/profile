@@ -163,8 +163,8 @@
     .reading:hover { border-top-color: var(--pulse); }
     .reading:hover .go { transform: translateX(5px); color: var(--pulse); }
   }
-  .reading.touch-active { border-top-color: var(--pulse); }
-  .reading.touch-active .go { transform: translateX(5px); color: var(--pulse); }
+  .reading.scroll-active { border-top-color: var(--pulse); }
+  .reading.scroll-active .go { transform: translateX(5px); color: var(--pulse); }
   .home-foot { margin-top: clamp(40px, 8vh, 72px); font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .06em; }
   .home-foot a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .home-foot a:hover { text-decoration-color: var(--pulse); }
@@ -803,21 +803,31 @@
   document.addEventListener('visibilitychange', () =>
     syncField(document.getElementById('home').classList.contains('active')));
   const coarsePointer = matchMedia('(hover: none), (pointer: coarse)');
-  let touchPreviewMode = null, touchPreviewTimer = null;
-  function clearTouchPreview() {
-    clearTimeout(touchPreviewTimer);
-    touchPreviewTimer = null;
-    touchPreviewMode = null;
-    document.querySelectorAll('.reading.touch-active').forEach(el => el.classList.remove('touch-active'));
-    setMode('float');
-  }
-  function previewOnTouch(el, m) {
-    clearTimeout(touchPreviewTimer);
-    document.querySelectorAll('.reading.touch-active').forEach(item => item.classList.remove('touch-active'));
-    touchPreviewMode = m;
-    el.classList.add('touch-active');
+  let scrollPreviewMode = 'float', scrollPreviewRaf = null;
+  function applyScrollPreview(m, force = false) {
+    if (!force && scrollPreviewMode === m && mode === m) return;
+    scrollPreviewMode = m;
+    document.querySelectorAll('.reading').forEach(el => {
+      const active = (m === 'story' && el.classList.contains('story')) ||
+        (m === 'cv' && el.classList.contains('record'));
+      el.classList.toggle('scroll-active', active);
+    });
     setMode(m);
-    touchPreviewTimer = setTimeout(clearTouchPreview, 3200);
+  }
+  function updateScrollPreview() {
+    scrollPreviewRaf = null;
+    const homeOn = document.getElementById('home').classList.contains('active');
+    if (!coarsePointer.matches) return;
+    if (!homeOn) { applyScrollPreview('float', true); return; }
+
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const progress = maxScroll ? scrollY / maxScroll : 0;
+    if (progress < .16) applyScrollPreview('float');
+    else if (progress < .72) applyScrollPreview('story');
+    else applyScrollPreview('cv');
+  }
+  function queueScrollPreview() {
+    if (!scrollPreviewRaf) scrollPreviewRaf = requestAnimationFrame(updateScrollPreview);
   }
   [['.reading.story', 'story'], ['.reading.record', 'cv']].forEach(([sel, m]) => {
     const el = document.querySelector(sel);
@@ -825,27 +835,22 @@
     el.addEventListener('focus', () => setMode(m));
     el.addEventListener('mouseleave', () => setMode('float'));
     el.addEventListener('blur', () => setMode('float'));
-    el.addEventListener('click', e => {
-      if (!coarsePointer.matches) return;
-      if (touchPreviewMode === m) {
-        clearTimeout(touchPreviewTimer);
-        return;
-      }
-      e.preventDefault();
-      previewOnTouch(el, m);
-    });
   });
+  addEventListener('scroll', queueScrollPreview, { passive: true });
+  addEventListener('resize', queueScrollPreview);
+  if (coarsePointer.addEventListener) coarsePointer.addEventListener('change', queueScrollPreview);
 
   // ── 해시 라우팅 ──
   const views = ['home', 'cv', 'about'];
   function route() {
     const target = location.hash.replace('#', '') || 'home';
     const id = views.includes(target) ? target : 'home';
-    if (id !== 'home') clearTouchPreview();
+    if (id !== 'home') applyScrollPreview('float', true);
     views.forEach(v => document.getElementById(v).classList.toggle('active', v === id));
     window.scrollTo(0, 0);
     observeReveals();
     syncField(id === 'home');
+    if (id === 'home') queueScrollPreview();
   }
   window.addEventListener('hashchange', route);
 
