@@ -152,14 +152,19 @@
     display: block; padding: 22px 4px 18px; border-top: 1px solid var(--line);
     transition: border-color .25s;
     animation: rise .7s .5s cubic-bezier(.2,.7,.3,1) both;
+    touch-action: manipulation;
   }
   .reading + .reading { animation-delay: .62s; }
-  .reading:hover { border-top-color: var(--pulse); }
   .reading h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin-top: 8px; letter-spacing: -0.01em; }
   .reading.record h2 { font-family: var(--mono); font-size: 18.5px; font-weight: 600; letter-spacing: 0; }
   .reading p { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 34em; }
   .reading .go { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; font-weight: 600; transition: transform .2s; }
-  .reading:hover .go { transform: translateX(5px); color: var(--pulse); }
+  @media (hover: hover) {
+    .reading:hover { border-top-color: var(--pulse); }
+    .reading:hover .go { transform: translateX(5px); color: var(--pulse); }
+  }
+  .reading.touch-active { border-top-color: var(--pulse); }
+  .reading.touch-active .go { transform: translateX(5px); color: var(--pulse); }
   .home-foot { margin-top: clamp(40px, 8vh, 72px); font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .06em; }
   .home-foot a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .home-foot a:hover { text-decoration-color: var(--pulse); }
@@ -189,8 +194,8 @@
 
   .cv-section { margin-top: 40px; }
   .cv-section > h2 {
-    font-family: var(--mono); font-size: 12px; font-weight: 600;
-    letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+    font-family: var(--mono); font-size: 14px; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
     display: flex; align-items: center; gap: 12px;
   }
   .cv-section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -367,9 +372,10 @@
             <span class="period">2024 – PRESENT</span>
           </div>
           <ul>
-            <li>복수전공: 바이오헬스 인공지능</li>
+            <li>주전공: 상담학 (Counseling)</li>
+            <li>복수전공: 바이오헬스 인공지능 (Biohealth AI)</li>
             <li>부전공: 심리치료학 (Psychology and Psychotherapy)</li>
-            <li>마이크로디그리: 미래사회상담혁신인재</li>
+            <li>마이크로디그리: 미래사회상담혁신인재 (Future Society Counseling Innovator)</li>
             <li>GPA: 4.21 / 4.5 (수강학점: 121)</li>
           </ul>
         </div>
@@ -796,12 +802,38 @@
   function syncField(homeOn) { homeOn && !document.hidden ? startField() : stopField(); }
   document.addEventListener('visibilitychange', () =>
     syncField(document.getElementById('home').classList.contains('active')));
+  const coarsePointer = matchMedia('(hover: none), (pointer: coarse)');
+  let touchPreviewMode = null, touchPreviewTimer = null;
+  function clearTouchPreview() {
+    clearTimeout(touchPreviewTimer);
+    touchPreviewTimer = null;
+    touchPreviewMode = null;
+    document.querySelectorAll('.reading.touch-active').forEach(el => el.classList.remove('touch-active'));
+    setMode('float');
+  }
+  function previewOnTouch(el, m) {
+    clearTimeout(touchPreviewTimer);
+    document.querySelectorAll('.reading.touch-active').forEach(item => item.classList.remove('touch-active'));
+    touchPreviewMode = m;
+    el.classList.add('touch-active');
+    setMode(m);
+    touchPreviewTimer = setTimeout(clearTouchPreview, 3200);
+  }
   [['.reading.story', 'story'], ['.reading.record', 'cv']].forEach(([sel, m]) => {
     const el = document.querySelector(sel);
     el.addEventListener('mouseenter', () => setMode(m));
     el.addEventListener('focus', () => setMode(m));
     el.addEventListener('mouseleave', () => setMode('float'));
     el.addEventListener('blur', () => setMode('float'));
+    el.addEventListener('click', e => {
+      if (!coarsePointer.matches) return;
+      if (touchPreviewMode === m) {
+        clearTimeout(touchPreviewTimer);
+        return;
+      }
+      e.preventDefault();
+      previewOnTouch(el, m);
+    });
   });
 
   // ── 해시 라우팅 ──
@@ -809,6 +841,7 @@
   function route() {
     const target = location.hash.replace('#', '') || 'home';
     const id = views.includes(target) ? target : 'home';
+    if (id !== 'home') clearTouchPreview();
     views.forEach(v => document.getElementById(v).classList.toggle('active', v === id));
     window.scrollTo(0, 0);
     observeReveals();
