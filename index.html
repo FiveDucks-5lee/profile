@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이유찬 | Counseling × Digital Mental Health</title>
+<meta name="description" content="이유찬(Yuchan Lee) — 마음을 다루는 상담과 마음을 측정하는 기술 사이에서. CV와 활동 소개.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* ── 토큰: 새벽종이 / 침엽먹 / 이끼회 / 실선 / 맥박 ── */
+  :root {
+    --paper: #f2f4f0;
+    --surface: #fbfcfa;
+    --ink: #22302b;
+    --muted: #5d6b63;
+    --faint: #8b968e;
+    --line: #dde2db;
+    --pulse: #b03b4e;
+    --shadow: 0 1px 2px rgba(34,48,43,.04), 0 10px 30px rgba(34,48,43,.07);
+    --serif: 'Hahmlet', 'Gowun Batang', serif;
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --paper: #0b1018;
+    --surface: #111825;
+    --ink: #e7ecf3;
+    --muted: #9aa7b8;
+    --faint: #6d7a8e;
+    --line: #212d3d;
+    --pulse: #e08a97;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.5);
+    --dotfill: #f5e9a0;
+    --dotglow: drop-shadow(0 0 5px rgba(245,233,160,.75));
+    --soulglow: drop-shadow(0 0 6px rgba(224,138,151,.85));
+    --bmax: .95;
+    --bmin: .12;
+    --seedDisp: none;
+    --flyDisp: inline;
+    --meadowOp: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0b1018;
+      --surface: #111825;
+      --ink: #e7ecf3;
+      --muted: #9aa7b8;
+      --faint: #6d7a8e;
+      --line: #212d3d;
+      --pulse: #e08a97;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.5);
+      --dotfill: #f5e9a0;
+      --dotglow: drop-shadow(0 0 5px rgba(245,233,160,.75));
+      --soulglow: drop-shadow(0 0 6px rgba(224,138,151,.85));
+      --bmax: .95;
+      --bmin: .12;
+      --seedDisp: none;
+      --flyDisp: inline;
+      --meadowOp: 0;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  p a, li a, .mail { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+  p a:hover, li a:hover, .mail:hover { text-decoration-color: var(--pulse); }
+  :focus-visible { outline: 2px solid var(--pulse); outline-offset: 3px; border-radius: 2px; }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--faint);
+  }
+
+  /* ── 상단 버튼 ── */
+  .chrome { position: fixed; top: 14px; right: 14px; z-index: 50; }
+  .chrome button, .backbar button, .btn {
+    font-family: var(--mono); font-size: 12.5px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; letter-spacing: .04em;
+    transition: border-color .2s, transform .15s;
+  }
+  .chrome button:hover, .backbar button:hover, .btn:hover { border-color: var(--pulse); transform: translateY(-1px); }
+
+  .backbar {
+    position: sticky; top: 0; z-index: 40;
+    padding: 14px clamp(16px, 4vw, 36px);
+    padding-right: 104px;
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .backbar .spacer { flex: 1; }
+
+  /* ── 뷰 전환 ── */
+  .view { display: none; min-height: 100vh; }
+  .view.active { display: block; animation: viewIn .5s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ════════ 랜딩 ════════ */
+  #home.active { display: flex; flex-direction: column; justify-content: center; }
+  .home-wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 40px) 56px; }
+  .hero .eyebrow { animation: rise .7s .1s cubic-bezier(.2,.7,.3,1) both; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(27px, 5.2vw, 46px); line-height: 1.42; letter-spacing: -0.015em;
+    margin-top: 18px; max-width: 21em;
+    animation: rise .7s .22s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .hero h1 em { font-style: normal; color: var(--pulse); }
+  .hero .sub {
+    margin-top: 16px; font-family: var(--mono); font-size: 12.5px;
+    letter-spacing: .12em; color: var(--muted);
+    animation: rise .7s .34s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* 시그니처: 라이트 = 초원 위 민들레 씨, 다크 = 밤의 반딧불이. 호버하면 STORY/CV 글자로 모임 */
+  .field { display: block; width: 100%; height: auto; margin: clamp(22px, 5vh, 42px) 0 clamp(18px, 3.5vh, 32px); overflow: hidden; border-radius: 14px; }
+  .field .meadow { opacity: var(--meadowOp, 1); transition: opacity .3s; }
+  .field .dot { color: #96a884; transition: color .6s; }
+  .field.word .dot { color: #6d8158; }
+  .field .dot.soul, .field.word .dot.soul { color: var(--pulse); }  .field .dot .seed {
+    display: var(--seedDisp, inline);
+    animation: blink var(--p, 5s) ease-in-out var(--pd, 0s) infinite;
+  }
+  .field .dot .fly {
+    display: var(--flyDisp, none);
+    fill: var(--dotfill, var(--ink));
+    animation: blink var(--p, 5s) ease-in-out var(--pd, 0s) infinite;
+    filter: var(--dotglow, none);
+  }
+  .field .dot.soul .fly { fill: var(--pulse); opacity: .95; animation: none; filter: var(--soulglow, none); }
+  .field.word .dot .seed, .field.word .dot .fly { animation: none; opacity: .95; }
+  @keyframes blink { 0%, 100% { opacity: var(--bmax, .9); } 50% { opacity: var(--bmin, .5); } }
+
+  .readings { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vw, 40px); }
+  @media (max-width: 620px) { .readings { grid-template-columns: 1fr; } }
+  .reading {
+    display: block; padding: 22px 4px 18px; border-top: 1px solid var(--line);
+    transition: border-color .25s;
+    animation: rise .7s .5s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .reading + .reading { animation-delay: .62s; }
+  .reading:hover { border-top-color: var(--pulse); }
+  .reading h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin-top: 8px; letter-spacing: -0.01em; }
+  .reading.record h2 { font-family: var(--mono); font-size: 18.5px; font-weight: 600; letter-spacing: 0; }
+  .reading p { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 34em; }
+  .reading .go { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; font-weight: 600; transition: transform .2s; }
+  .reading:hover .go { transform: translateX(5px); color: var(--pulse); }
+  .home-foot { margin-top: clamp(40px, 8vh, 72px); font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .06em; }
+  .home-foot a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+  .home-foot a:hover { text-decoration-color: var(--pulse); }
+
+  /* ════════ 공통 ════════ */
+  .container { max-width: 860px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 36px) 88px; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .mini-signal { display: block; height: 14px; width: 150px; margin-top: 18px; }
+  .mini-signal circle { fill: var(--ink); opacity: .38; }
+  .mini-signal .s { fill: var(--pulse); opacity: .95; }
+  .mini-signal path {
+    fill: none; stroke: var(--pulse); stroke-width: 1.4;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ════════ CV ════════ */
+  .sheet {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+    box-shadow: var(--shadow); padding: clamp(28px, 5.5vw, 60px);
+  }
+  .cv-head h1 { font-family: var(--serif); font-size: clamp(28px, 4.5vw, 38px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .cv-head .en { font-family: var(--mono); font-size: 13px; color: var(--faint); letter-spacing: .14em; margin-left: 4px; }
+  .cv-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--muted); }
+  .cv-meta .updated { margin-left: auto; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--faint); }
+
+  .cv-section { margin-top: 40px; }
+  .cv-section > h2 {
+    font-family: var(--mono); font-size: 12px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .cv-section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .entry { margin-top: 20px; }
+  .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+  .entry-head h3 { font-size: 15.5px; font-weight: 700; }
+  .entry-head .role { color: var(--muted); font-weight: 500; font-size: 14px; }
+  .entry-head .period { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--faint); white-space: nowrap; }
+  .entry ul, .cv-section > ul { margin: 8px 0 0 2px; padding-left: 18px; }
+  .entry li, .cv-section > ul li { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+  .kv { margin-top: 16px; display: grid; grid-template-columns: 160px 1fr; gap: 10px 18px; font-size: 14.5px; }
+  @media (max-width: 560px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 10px; } }
+  .kv dt { font-weight: 700; font-size: 14px; }
+  .kv dd { color: var(--muted); }
+  .award { display: flex; gap: 12px; align-items: baseline; margin-top: 12px; font-size: 14.5px; }
+  .award .year { font-family: var(--mono); font-size: 12px; color: var(--faint); flex: none; width: 58px; }
+  .award b { font-weight: 700; }
+  .award span { color: var(--muted); }
+
+  /* ════════ 대외활동 ════════ */
+  .about-hero { padding: clamp(20px, 4vh, 40px) 0 8px; }
+  .about-hero .quote {
+    font-family: var(--serif); font-size: clamp(23px, 4vw, 34px); font-weight: 600;
+    line-height: 1.5; letter-spacing: -0.015em; max-width: 20em;
+  }
+  .about-hero .sub { margin-top: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted); }
+  .about-hero .intro { margin-top: 22px; color: var(--muted); font-size: 15.5px; max-width: 40em; }
+  .about-hero .intro b { color: var(--ink); }
+
+  .about-section { margin-top: 56px; }
+  .about-section > header { display: flex; align-items: baseline; gap: 14px; }
+  .about-section > header h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .about-section > header::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+
+  .work-grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 620px) { .work-grid { grid-template-columns: 1fr; } }
+  .work { background: var(--surface); padding: 20px; }
+  .work h3 { font-size: 15px; font-weight: 700; }
+  .work p { font-size: 13.5px; color: var(--muted); margin-top: 7px; }
+
+  .timeline { margin-top: 26px; position: relative; padding-left: 24px; }
+  .timeline::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+  .tl-item { position: relative; padding-bottom: 26px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -24px; top: 9px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--pulse);
+  }
+  .tl-item .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .tl-item h3 { font-size: 15.5px; font-weight: 700; }
+  .tl-item .meta { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tl-item .period { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .tl-item p { font-size: 14px; color: var(--muted); margin-top: 4px; max-width: 40em; }
+
+  .edu-table { margin-top: 22px; width: 100%; border-collapse: collapse; font-size: 14.5px; border: 1px solid var(--line); background: var(--surface); }
+  .edu-table th, .edu-table td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  .edu-table tr:last-child th, .edu-table tr:last-child td { border-bottom: none; }
+  .edu-table thead th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
+  .edu-table tbody th { font-weight: 700; width: 140px; font-size: 14px; }
+  .edu-table tbody td { color: var(--muted); }
+
+  .contact-row { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .contact-row .mail { font-family: var(--mono); font-size: 15px; }
+
+  .site-foot { margin-top: 64px; font-family: var(--mono); font-size: 11.5px; color: var(--faint); letter-spacing: .08em; }
+
+  /* ── 모션 최소화 존중 ── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .view.active, .hero .eyebrow, .hero h1, .hero .sub, .reading { animation: none; }
+    .field .dot { transition: none; }
+    .field .dot .seed, .field .dot .fly { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── 인쇄(PDF 저장) ── */
+  @media print {
+    .chrome, .backbar, .no-print { display: none !important; }
+    body { background: #fff; color: #111; }
+    .view { display: none; }
+    #cv { display: block !important; animation: none; }
+    .container { max-width: 100%; padding: 0; }
+    .sheet { border: none; box-shadow: none; padding: 0; border-radius: 0; }
+    .reveal { opacity: 1; transform: none; }
+    .mini-signal circle { fill: #555; }
+    .mini-signal .s { fill: #b03b4e; }
+  }
+</style>
+</head>
+<body>
+
+<div class="chrome no-print">
+  <button id="themeBtn" aria-label="테마 전환">DARK</button>
+</div>
+
+<!-- ════════ 랜딩 ════════ -->
+<main id="home" class="view active">
+  <div class="home-wrap">
+    <div class="hero">
+      <p class="eyebrow">이유찬 · Yuchan Lee · Profile</p>
+      <h1>마음을 다루는 상담과,<br>마음을 측정하는 기술 <em>사이</em>에서.</h1>
+      <p class="sub">PEER SUPPORT · COUNSELING · DIGITAL MENTAL HEALTH</p>
+    </div>
+
+    <!-- 라이트: 초원 위 민들레 씨 / 다크: 밤의 반딧불이. 카드에 호버하면 STORY/CV로 모임 -->
+    <svg class="field" id="field" viewBox="0 0 1200 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="meadowGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.25" stop-color="#dcead0" stop-opacity="0"/>
+          <stop offset="1" stop-color="#d3e5c4" stop-opacity=".9"/>
+        </linearGradient>
+        <g id="seedShape">
+          <circle cx="0" cy="3" r="1.25" fill="currentColor"/>
+          <line x1="0" y1="2.4" x2="0" y2="-4.2" stroke="currentColor" stroke-width=".55" stroke-linecap="round"/>
+          <line x1="0" y1="-4.2" x2="0" y2="-8.2" stroke="currentColor" stroke-width=".55" stroke-linecap="round"/>
+          <line x1="0" y1="-4.2" x2="-1.9" y2="-7.8" stroke="currentColor" stroke-width=".55" stroke-linecap="round"/>
+          <line x1="0" y1="-4.2" x2="1.9" y2="-7.8" stroke="currentColor" stroke-width=".55" stroke-linecap="round"/>
+          <line x1="0" y1="-4.2" x2="-3.4" y2="-6.4" stroke="currentColor" stroke-width=".55" stroke-linecap="round"/>
+          <line x1="0" y1="-4.2" x2="3.4" y2="-6.4" stroke="currentColor" stroke-width=".55" stroke-linecap="round"/>
+        </g>
+      </defs>
+      <rect class="meadow" x="0" y="0" width="1200" height="200" rx="14" fill="url(#meadowGrad)"/>
+    </svg>
+
+    <div class="readings">
+      <a class="reading story" href="#about">
+        <p class="eyebrow">Narrative — 이야기로 읽기</p>
+        <h2>대외활동 버전</h2>
+        <p>어떤 활동을 어떤 마음으로 해왔는지, 사람과 활동 중심의 소개. 대외활동·네트워킹용.</p>
+        <span class="go">소개 보기 →</span>
+      </a>
+      <a class="reading record" href="#cv">
+        <p class="eyebrow">Record — 기록으로 읽기</p>
+        <h2>CV 버전</h2>
+        <p>학력·연구·경력을 정식 이력 형식으로 정리한 기록. 학술·연구·지원용, PDF 저장 지원.</p>
+        <span class="go">CV 보기 →</span>
+      </a>
+    </div>
+
+    <p class="home-foot"><a href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a></p>
+  </div>
+</main>
+
+<!-- ════════ CV ════════ -->
+<div id="cv" class="view">
+  <nav class="backbar no-print">
+    <button onclick="location.hash=''">← HOME</button>
+    <span class="spacer"></span>
+    <button onclick="window.print()">PDF로 저장</button>
+  </nav>
+  <div class="container">
+    <article class="sheet">
+      <header class="cv-head">
+        <h1>이유찬 <span class="en">YUCHAN LEE</span></h1>
+        <svg class="mini-signal" viewBox="0 0 150 14" aria-hidden="true">
+          <circle cx="4" cy="5" r="1.8"/><circle cx="16" cy="10" r="1.8"/><circle cx="28" cy="3" r="1.8"/>
+          <circle cx="42" cy="8" r="1.8"/><circle cx="56" cy="5" r="1.8"/>
+          <circle class="s" cx="72" cy="7" r="2.4"/>
+          <circle cx="94" cy="7" r="1.8"/><circle cx="106" cy="7" r="1.8"/><circle cx="118" cy="7" r="1.8"/>
+          <circle cx="130" cy="7" r="1.8"/><circle cx="142" cy="7" r="1.8"/>
+        </svg>
+        <div class="cv-meta">
+          <span><a href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a></span>
+          <span>Yongin, Gyeonggi-do, Republic of Korea</span>
+          <span class="updated">UPDATED JUL 2026</span>
+        </div>
+      </header>
+
+      <section class="cv-section reveal">
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>단국대학교 상담학과</h3>
+            <span class="period">2024 – PRESENT</span>
+          </div>
+          <ul>
+            <li>복수전공: 바이오헬스 인공지능</li>
+            <li>부전공: 심리치료학 (Psychology and Psychotherapy)</li>
+            <li>마이크로디그리: 미래사회상담혁신인재</li>
+            <li>GPA: 4.21 / 4.5 (수강학점: 121)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section reveal">
+        <h2>Research Interests</h2>
+        <ul>
+          <li>치료적 관계와 상담성과 측정</li>
+          <li>디지털 정신건강 개입 및 디지털 치료제(DTx) 효과성 평가</li>
+          <li>디지털 표현형·정신생리학적 측정의 정신건강 연구 적용</li>
+          <li>청소년·청년 피어서포트 모델</li>
+        </ul>
+      </section>
+
+      <section class="cv-section reveal">
+        <h2>Research &amp; Program Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>NEMO (고민메이트·마인드링커)</h3><span class="role">연구팀장</span>
+            <span class="period">2025.12 – PRESENT</span>
+          </div>
+          <ul>
+            <li>피어서포트 서비스의 역할 범위, 위험 대응 및 윤리 기준 검토</li>
+            <li>외부 피어서포터 대상 상담윤리·기초기법·실습 교육 기획안 작성 중</li>
+            <li>임상·상담심리 전문가 자문 예정</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>국립정신건강센터 영마인드링크 3기</h3><span class="role">단국대학교 죽전캠퍼스 21팀 팀장</span>
+            <span class="period">2026.05 – PRESENT</span>
+          </div>
+          <ul>
+            <li>캠퍼스 정신건강 지원 환경 진단 및 대학생 주도 자조모임 모델 기획</li>
+            <li>6개 영역 30개 지표 평가와 공개자료 검증 총괄</li>
+            <li>자조모임 퍼실리테이터 교육, 운영 가이드북 및 전국 캠페인 '마음비행' 기획</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>국립정신건강센터 영마인드링크 1기</h3><span class="role">서포터즈 팀장</span>
+            <span class="period">2024.05 – 2024.09</span>
+          </div>
+          <ul>
+            <li>청년 대상 4주 트라우마 회복 지원 프로그램 온·오프라인 회기 기획 및 운영</li>
+            <li>참여자 만족도 조사 및 운영 결과 평가</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section reveal">
+        <h2>Teaching Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>경기도 공유학교 프로그램</h3><span class="role">보조강사</span>
+            <span class="period">2025.07 – 2025.10</span>
+          </div>
+          <ul>
+            <li>중학생 대상 4주 정서회복 프로그램 운영</li>
+            <li>대처양식 회기 기획 및 주진행, 1–3주차 참여자 활동 지원</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>청솔의 집</h3><span class="role">공동체 이해 교육 강사</span>
+            <span class="period">2026.07</span>
+          </div>
+          <ul>
+            <li>체험형 교육 진행(차이·관점 이해, 공동체 협력)</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>상담학 전공 및 진로 강연</h3>
+            <span class="period">2024 – 2025</span>
+          </div>
+          <ul>
+            <li>은평중학교·신도중학교·동명여자고등학교 중·고등학생 대상 강연</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section reveal">
+        <h2>Relevant Coursework</h2>
+        <dl class="kv">
+          <dt>상담 및 임상</dt><dd>상담이론과 실제 · 상담면접 · 상담실습 및 사례연구1 · 성격의 이해 · 심리검사</dd>
+          <dt>통계·연구방법론</dt><dd>바이오헬스논문연구 · 바이오헬스 통계적 데이터분석 · 생체신호기계학습실습</dd>
+          <dt>디지털멘탈헬스케어</dt><dd>소프트웨어형디지털치료제 · AI헬스케어효과평가</dd>
+          <dt>신경생리</dt><dd>뇌과학과 상담 · 생체신호의 라이브러리 · 예술과 인지과학 · 신경미학개론</dd>
+        </dl>
+      </section>
+
+      <section class="cv-section reveal">
+        <h2>Projects</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>COSS DTx — 바이오헬스 JUMP UP Challenge 경진대회</h3><span class="role">팀장</span>
+            <span class="period">2026.05 – 06</span>
+          </div>
+          <ul>
+            <li>임산부 금연 디지털 치료제 프로토타입 기획 및 구현 총괄</li>
+            <li>동기강화상담(MI)·인지행동치료(CBT) 기반 개입 구조 및 대화 시나리오 설계</li>
+            <li>8단계 의도분류, 위험상황 대응 필터 및 128개 사례 자동평가 체계 구현</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TODO: 숙련도와 실제 사용 근거를 정리한 뒤 Skills 섹션 추가 -->
+
+      <section class="cv-section reveal">
+        <h2>Honors &amp; Awards</h2>
+        <div class="award"><span class="year">2025.08</span><div><b>우수상</b>, Best Practice 공모전 <span>— 단국대학교 교육혁신원</span></div></div>
+        <div class="award"><span class="year">2022.12</span><div><b>최우수상</b>, 학교폭력 예방 또래상담 우수사례 공모전 <span>— 교육부·여성가족부 주최, 한국청소년상담복지개발원 주관</span></div></div>
+      </section>
+
+      <section class="cv-section reveal">
+        <h2>Certifications</h2>
+        <div class="award"><span class="year">2026.03</span><div><b>AI활용능력전문가 2급</b></div></div>
+      </section>
+
+      <section class="cv-section reveal">
+        <h2>Extracurricular Activities</h2>
+        <div class="entry">
+          <div class="entry-head"><h3>국립중앙청소년디딤센터</h3><span class="role">멘토</span><span class="period">2025.12 – PRESENT</span></div>
+          <ul><li>정서·행동 어려움 청소년 대상 11박 12일 치유과정 생활 및 공동체 활동 지원</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>한국대학생심리학회</h3><span class="role">스터디 운영자</span><span class="period">2025.12 – PRESENT</span></div>
+          <ul><li>대상관계이론 및 상담기법 스터디 기획·운영, 상담실습 구성 및 진행</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>우리상담연구회</h3><span class="role">부원</span><span class="period">2025.03 – PRESENT</span></div>
+          <ul><li>상담·심리학 논문 발제 및 토론</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>서현유스센터 상담심리지원단</h3><span class="role">팀원</span><span class="period">2025.03 – 2025.12</span></div>
+          <ul><li>고등학교 Wee클래스에서 주 1회 1:1 정서멘토링</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>상담기획학술동아리 PCP</h3><span class="role">연구팀원</span><span class="period">2024.02 – 2024.11</span></div>
+          <ul>
+            <li>집단상담 프로그램 개발 문헌 탐색 및 요약</li>
+            <li>지도자 감독 하 PITR 기반 평가 보조, 추가질문 제안 및 행동관찰 기록</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>경기도 장애인재활협회 성장멘토링</h3><span class="role">멘토</span><span class="period">2024.08 – 2024.11</span></div>
+          <ul><li>가정방문 멘토링 월 4회 및 여름방학 합숙 캠프 인솔</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>멘탈헬스코리아</h3><span class="role">피어스페셜리스트 양성과정 수료</span><span class="period">2022.05</span></div>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>솔리언 또래상담</h3><span class="role">또래상담부 부장</span><span class="period">2021.05 – 2023.12</span></div>
+          <ul><li>또래상담자 교육, 애플데이 및 교내 아웃리치 활동 기획·운영</li></ul>
+        </div>
+      </section>
+    </article>
+    <p class="site-foot no-print">© 2026 YUCHAN LEE</p>
+  </div>
+</div>
+
+<!-- ════════ 대외활동 ════════ -->
+<div id="about" class="view">
+  <nav class="backbar no-print">
+    <button onclick="location.hash=''">← HOME</button>
+  </nav>
+  <div class="container">
+    <section class="about-hero">
+      <p class="quote">마음을 다루는 상담과,<br>마음을 측정하는 기술 사이에서</p>
+      <svg class="mini-signal" viewBox="0 0 150 14" aria-hidden="true">
+        <path d="M 0 7 C 8 3, 16 11, 24 7 S 40 3 48 7 L 56 7 L 60 1 L 64 13 L 68 7 H 82 V 4 H 96 V 10 H 110 V 5 H 124 V 9 H 138 V 7 H 150"/>
+      </svg>
+      <p class="sub">PEER SUPPORT · COUNSELING · DIGITAL MENTAL HEALTH</p>
+      <p class="intro">
+        안녕하세요, <b>이유찬</b>입니다. 전통적인 상담(대상관계, 내담자의 주관적 세계)과
+        <b>디지털 정신건강</b>(신경생리학적 측정, 디지털마커, 디지털 개입)을 잇는 길을 탐색하고 있습니다.
+        청소년과 청년의 곁에서 <b>또래상담·멘토링·정신건강 프로그램</b>을 기획하고 진행하며,
+        사람의 마음에 가장 가까운 자리에서 배우고 있습니다.
+      </p>
+    </section>
+
+    <section class="about-section reveal">
+      <header><h2>하는 일</h2></header>
+      <div class="work-grid">
+        <div class="work">
+          <h3>🤝 피어서포트 &amp; 또래상담</h3>
+          <p>멘탈헬스코리아 피어스페셜리스트 양성과정 수료. NEMO '고민메이트' 연구팀장(CRO)으로 피어서포트의 역할 범위·윤리 기준을 검토하고 외부 피어 교육 기획안을 작성 중</p>
+        </div>
+        <div class="work">
+          <h3>🎤 청소년 멘토링 &amp; 강연</h3>
+          <p>국립중앙청소년디딤센터 멘토, 중·고교 전공강연 및 1:1 정서멘토링</p>
+        </div>
+        <div class="work">
+          <h3>🧩 정신건강 프로그램 기획·운영</h3>
+          <p>정서회복·지지집단 프로그램 기획 및 운영, 참여자 만족도 조사와 운영 결과 평가</p>
+        </div>
+        <div class="work">
+          <h3>💻 디지털 멘탈헬스</h3>
+          <p>임산부 금연 지원 DTx 경진대회 프로토타입에서 심리학적 개입 설계 및 구현</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section reveal">
+      <header><h2>주요 활동</h2></header>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-head"><h3>국립정신건강센터 영마인드링크 3기</h3><span class="meta">단국대학교 죽전캠퍼스 21팀 팀장</span><span class="period">2026 –</span></div>
+          <p>캠퍼스 정신건강 지원 환경 진단(6개 영역 30개 지표)과 대학생 주도 자조모임 모델 기획, 전국 캠페인 '마음비행' 기획</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head"><h3>COSS DTx 프로젝트</h3><span class="meta">팀장</span><span class="period">2026</span></div>
+          <p>임산부 금연 지원 프로토타입 구현 및 MI·CBT 기반 심리학적 개입 설계</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head"><h3>NEMO — 고민메이트 · 마인드링커</h3><span class="meta">연구팀장(CRO)</span><span class="period">2025 –</span></div>
+          <p>피어서포트의 역할 범위·윤리 기준 검토 및 외부 피어 교육 기획안 작성 중. 임상·상담심리 전문가 자문 예정</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head"><h3>국립중앙청소년디딤센터</h3><span class="meta">멘토</span><span class="period">2025 –</span></div>
+          <p>정서·행동 어려움이 있는 청소년의 11박 12일 치유과정 생활 및 공동체 활동 지원</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head"><h3>한국대학생심리학회</h3><span class="meta">스터디장</span><span class="period">2025 –</span></div>
+          <p>현대 정신분석학(대상관계이론)·상담의 기술 스터디 개설, 포스터 발표 및 상담실습</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head"><h3>경기도 공유학교 프로그램(단국대)</h3><span class="meta">보조강사</span><span class="period">2025</span></div>
+          <p>중학생 정서회복 프로그램 — 대처양식 파트 전체 기획 및 주진행</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head"><h3>국립정신건강센터 영마인드링크 1기</h3><span class="meta">서포터즈 팀장</span><span class="period">2024</span></div>
+          <p>청년 대상 트라우마 회복 지원 프로그램 4주 운영, 참여자 만족도 조사 및 운영 결과 평가</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section reveal">
+      <header><h2>수상</h2></header>
+      <div class="award"><span class="year">2025</span><div><b>Best Practice 공모전 우수상</b> <span>— 단국대학교 교육혁신원</span></div></div>
+      <div class="award"><span class="year">2022</span><div><b>학교폭력 예방 또래상담 우수사례 공모전 최우수상</b> <span>— 교육부·여성가족부 주최</span></div></div>
+    </section>
+
+    <section class="about-section reveal">
+      <header><h2>학력</h2></header>
+      <table class="edu-table">
+        <thead><tr><th>구분</th><th>전공</th></tr></thead>
+        <tbody>
+          <tr><th>주전공</th><td>상담학 (Counseling)</td></tr>
+          <tr><th>복수전공</th><td>바이오헬스 인공지능 (Biohealth AI)</td></tr>
+          <tr><th>부전공</th><td>심리치료학 (Psychology and Psychotherapy)</td></tr>
+          <tr><th>마이크로디그리</th><td>미래사회상담혁신인재 (Future Society Counseling Innovator)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="about-section reveal">
+      <header><h2>연락하기</h2></header>
+      <div class="contact-row">
+        <a class="mail" href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a>
+        <button class="btn" id="copyBtn">이메일 복사</button>
+      </div>
+    </section>
+
+    <p class="site-foot">© 2026 YUCHAN LEE · COUNSELING × DIGITAL MENTAL HEALTH</p>
+  </div>
+</div>
+
+<script>
+  // ── 반딧불이: 평소엔 떠다니고, 호버하면 STORY / CV 글자로 모임 ──
+  const field = document.getElementById('field');
+  const FW = 1200, FH = 200, N = 185, FLOAT_N = 32, SOUL = 15;
+  const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 20260720;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const flies = [], nodes = [];
+  const XLINK = 'http://www.w3.org/1999/xlink';
+  for (let i = 0; i < N; i++) {
+    const br = rand() * 40 - 20;
+    // FLOAT_N 이후는 예비 씨앗: 필드 사각형 밖에 대기, 글자 만들 때만 날아옴 (밖은 클리핑으로 안 보임)
+    const reserve = i >= FLOAT_N;
+    const e = Math.floor(rand() * 4);
+    const px = e === 0 ? -70 - rand() * 60 : e === 1 ? FW + 70 + rand() * 60 : rand() * FW;
+    const py = e === 2 ? -70 - rand() * 40 : e === 3 ? FH + 70 + rand() * 40 : rand() * FH;
+    const hx = 16 + rand() * (FW - 32), hy = 14 + rand() * (FH - 28);
+    flies.push({
+      x: hx, y: hy,
+      reserve, px, py,
+      cx: reserve ? px : hx, cy: reserve ? py : hy,
+      vcx: 0, vcy: 0,
+      ph: rand() * Math.PI * 2, ph2: rand() * Math.PI * 2,
+      th0: rand() * Math.PI * 2,
+      ns1: .11 + rand() * .15, ns2: .23 + rand() * .2,
+      spd: .14 + rand() * .3,
+      sw: .0013 + rand() * .001,
+      baseRot: br, crot: br,
+    });
+    const g = document.createElementNS(SVGNS, 'g');
+    g.setAttribute('class', 'dot' + (reserve ? ' reserve' : '') + (i === SOUL ? ' soul' : ''));
+    g.style.setProperty('--p', (3 + rand() * 4.5).toFixed(2) + 's');
+    g.style.setProperty('--pd', (-rand() * 4.5).toFixed(2) + 's');
+    const seed = document.createElementNS(SVGNS, 'use');
+    seed.setAttribute('class', 'seed');
+    seed.setAttribute('href', '#seedShape');
+    seed.setAttributeNS(XLINK, 'xlink:href', '#seedShape');
+    g.appendChild(seed);
+    const fly = document.createElementNS(SVGNS, 'circle');
+    fly.setAttribute('class', 'fly');
+    fly.setAttribute('r', i === SOUL ? '3.4' : '2.8');
+    g.appendChild(fly);
+    field.appendChild(g);
+    nodes.push(g);
+  }
+  // 글자 목표점: 캔버스에 글자를 그려 점 좌표 추출
+  function textPoints(word) {
+    const cv = document.createElement('canvas');
+    cv.width = FW; cv.height = FH;
+    const ctx = cv.getContext('2d');
+    const size = word.length > 2 ? 188 : 196;
+    ctx.font = `700 ${size}px 'Pretendard Variable', Pretendard, Arial, sans-serif`;
+    try { ctx.letterSpacing = '14px'; } catch (e) {}
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(word, FW / 2, FH / 2 + 8);
+    const d = ctx.getImageData(0, 0, FW, FH).data, pts = [];
+    for (let y = 2; y < FH; y += 3) for (let x = 2; x < FW; x += 3)
+      if (d[(y * FW + x) * 4 + 3] > 128) pts.push({ x, y });
+    if (!pts.length) return null;
+    // 고정 시드 셔플 후 최소간격 채택 → 획 위에 고르게 점이 놓여 글자가 또렷해짐
+    let s = 12345;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = pts.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [pts[i], pts[j]] = [pts[j], pts[i]];
+    }
+    let dMin = 13, chosen = [];
+    while (dMin > 2) {
+      chosen = [];
+      for (const p of pts) {
+        let ok = true;
+        for (const q of chosen) {
+          const dx = p.x - q.x, dy = p.y - q.y;
+          if (dx * dx + dy * dy < dMin * dMin) { ok = false; break; }
+        }
+        if (ok) { chosen.push(p); if (chosen.length === N) break; }
+      }
+      if (chosen.length === N) break;
+      dMin -= 1.5;
+    }
+    for (let k = 0; chosen.length < N; k++) chosen.push(chosen[k % chosen.length]);
+    chosen.sort((a, b) => a.x - b.x || a.y - b.y);
+    return chosen;
+  }
+  let words = {};
+  function buildWords() {
+    try { words = { story: textPoints('STORY'), cv: textPoints('CV') }; } catch (e) { words = {}; }
+  }
+  buildWords();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildWords);
+  // x좌표 순위(예비 씨앗은 대기 위치 기준) → 글자 점도 x순이라 이동 경로가 덜 꼬임
+  const rank = [];
+  const keyX = f => f.reserve ? f.px : f.x;
+  [...flies.keys()].sort((a, b) => keyX(flies[a]) - keyX(flies[b])).forEach((di, r) => rank[di] = r);
+  let mode = 'float';
+  function tick(now) {
+    const t = now / 1000;
+    const w = mode !== 'float' ? words[mode] : null;
+    // 전역 바람: 천천히 방향과 세기가 바뀜
+    const wx = Math.sin(t * .13) * .34 + Math.sin(t * .071 + 2.1) * .22;
+    const wy = Math.sin(t * .09 + 1.3) * .1 + Math.sin(t * .053) * .08;
+    for (let i = 0; i < N; i++) {
+      const f = flies[i];
+      if (w) {
+        // 스프링: 서서히 출발해 부드럽게 감속하며 글자에 내려앉음 (씨앗마다 강성이 달라 도착 시점이 흩어짐)
+        const p = w[rank[i]];
+        const tx = p.x, ty = p.y + Math.sin(t * 1.6 + f.ph) * .8;
+        f.vcx = (f.vcx + (tx - f.cx) * f.sw) * .945;
+        f.vcy = (f.vcy + (ty - f.cy) * f.sw) * .945;
+      } else if (f.reserve) {
+        // 대기 위치(사각형 밖)로 유유히 복귀
+        f.vcx = (f.vcx + (f.px - f.cx) * .002) * .93;
+        f.vcy = (f.vcy + (f.py - f.cy) * .002) * .93;
+      } else {
+        // 바람에 실린 표류: 전역 바람 + 개별 미풍(방향이 천천히 감김)
+        const th = f.th0 + Math.sin(t * f.ns1 + f.ph) * 1.3 + Math.sin(t * f.ns2 + f.ph2) * .7;
+        const dvx = wx + Math.cos(th) * f.spd;
+        const dvy = wy + Math.sin(th) * f.spd * .55;
+        f.vcx += (dvx - f.vcx) * .025;
+        f.vcy += (dvy - f.vcy) * .025;
+      }
+      f.cx += f.vcx;
+      f.cy += f.vcy;
+      if (!w && !f.reserve) {
+        // 흘러나가면 반대편에서 다시 실려 들어옴
+        if (f.cx < -14) f.cx += FW + 28; else if (f.cx > FW + 14) f.cx -= FW + 28;
+        if (f.cy < -14) f.cy += FH + 28; else if (f.cy > FH + 14) f.cy -= FH + 28;
+      }
+      const tr = w ? 0 : f.baseRot + f.vcx * 26;
+      f.crot += (tr - f.crot) * .06;
+      nodes[i].style.transform = `translate(${f.cx.toFixed(1)}px, ${f.cy.toFixed(1)}px) rotate(${f.crot.toFixed(1)}deg)`;
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  let raf = null;
+  function startField() { if (raf || noMotion) return; raf = requestAnimationFrame(tick); }
+  function stopField() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+  function staticLayout() {
+    const w = mode !== 'float' ? words[mode] : null;
+    for (let i = 0; i < N; i++) {
+      const f = flies[i];
+      const tx = w ? w[rank[i]].x : (f.reserve ? f.px : f.x);
+      const ty = w ? w[rank[i]].y : (f.reserve ? f.py : f.y);
+      nodes[i].style.transform = `translate(${tx}px, ${ty}px) rotate(${w ? 0 : f.baseRot}deg)`;
+    }
+  }
+  if (noMotion) staticLayout();
+  function setMode(m) {
+    mode = (m !== 'float' && !words[m]) ? 'float' : m;
+    field.classList.toggle('word', mode !== 'float');
+    if (noMotion) staticLayout();
+  }
+  function syncField(homeOn) { homeOn && !document.hidden ? startField() : stopField(); }
+  document.addEventListener('visibilitychange', () =>
+    syncField(document.getElementById('home').classList.contains('active')));
+  [['.reading.story', 'story'], ['.reading.record', 'cv']].forEach(([sel, m]) => {
+    const el = document.querySelector(sel);
+    el.addEventListener('mouseenter', () => setMode(m));
+    el.addEventListener('focus', () => setMode(m));
+    el.addEventListener('mouseleave', () => setMode('float'));
+    el.addEventListener('blur', () => setMode('float'));
+  });
+
+  // ── 해시 라우팅 ──
+  const views = ['home', 'cv', 'about'];
+  function route() {
+    const target = location.hash.replace('#', '') || 'home';
+    const id = views.includes(target) ? target : 'home';
+    views.forEach(v => document.getElementById(v).classList.toggle('active', v === id));
+    window.scrollTo(0, 0);
+    observeReveals();
+    syncField(id === 'home');
+  }
+  window.addEventListener('hashchange', route);
+
+  // ── 테마 토글 ──
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+  }
+  const saved = localStorage.getItem('theme');
+  applyTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  });
+
+  // ── 스크롤 리빌 ──
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  function observeReveals() {
+    document.querySelectorAll('.view.active .reveal:not(.in)').forEach(el => io.observe(el));
+  }
+
+  // ── 이메일 복사 ──
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('5lee5lee05lee@gmail.com');
+      copyBtn.textContent = '복사됨 ✓';
+    } catch {
+      copyBtn.textContent = '복사 실패 — 직접 선택해 주세요';
+    }
+    setTimeout(() => (copyBtn.textContent = '이메일 복사'), 2000);
+  });
+
+  route();
+</script>
+</body>
+</html>
