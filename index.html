@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>이유찬 | Counseling × Digital Mental Health</title>
-<meta name="description" content="이유찬(Yuchan Lee) — 마음을 다루는 상담과 마음을 측정하는 기술 사이에서. CV와 활동 소개.">
+<meta name="description" content="이유찬(Yuchan Lee) — 마음을 다루는 상담과 마음을 측정하는 기술 사이에서. 교육 운영과 멘토링, 정신건강 연구와 AI 시제품을 담은 이력서와 포트폴리오.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +283,93 @@
     .mini-signal circle { fill: #555; }
     .mini-signal .s { fill: #b03b4e; }
   }
+
+  /* 2026.11 update: retain the original palette, type and motion. */
+  .btn { display:inline-flex; align-items:center; justify-content:center; }
+  .home-update { margin-top:24px; color:var(--muted); font-size:13px; }
+  .home-update span { display:block; margin-top:6px; font-family:var(--mono); color:var(--faint); font-size:11px; }
+  .home-foot { margin-top:28px; }
+  .cv-intro { margin-top:18px; color:var(--muted); font-size:15px; }
+  .cv-intro, .entry li, .kv dd { word-break:keep-all; overflow-wrap:anywhere; }
+  .cv-section > h2 { flex-wrap:wrap; }
+  .cv-section > h2 small { font:500 12px var(--sans); letter-spacing:0; color:var(--muted); }
+  .entry-head h3 { flex-basis:100%; }
+  .entry-head .period { margin-left:auto; }
+  .entry { break-inside:avoid; }
+  .kv { grid-template-columns:180px 1fr; }
+  .portfolio { max-width:940px; }
+  .about-hero .quote { margin-top:14px; max-width:24em; }
+  .project-index { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:28px; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .project-index a:hover { color:var(--pulse); }
+  .project { margin-top:72px; padding-top:32px; border-top:1px solid var(--line); scroll-margin-top:90px; }
+  .project-head h2 { margin-top:14px; font-family:var(--serif); font-size:clamp(24px,3.5vw,31px); line-height:1.5; font-weight:600; letter-spacing:-.025em; }
+  .project-role { margin-top:12px; color:var(--muted); font-size:13px; }
+  .project p { word-break:keep-all; overflow-wrap:anywhere; }
+  .project-lead { max-width:44em; margin:24px 0; font-size:16px; color:var(--muted); }
+  .project-figure { margin:28px 0 14px; }
+  .project-figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:3px; }
+  .project-figure figcaption { font-size:12px; color:var(--muted); margin-top:10px; }
+  .rehearsal-figure { max-width:760px; }
+  .project-links { display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0 30px; }
+  .project-links a { font-size:13px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+  .project-links a:hover { border-color:var(--pulse); color:var(--pulse); }
+  .project-columns { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:28px; }
+  .project h3 { font-size:16px; font-weight:650; }
+  .project-columns p, .project-note p, .project-detail p { font-size:14.5px; color:var(--muted); margin-top:10px; }
+  .numbers { display:flex; gap:22px; flex-wrap:wrap; margin-top:24px; }
+  .numbers dt { font-size:11px; color:var(--muted); }
+  .numbers dd { font:500 25px var(--mono); margin-top:6px; }
+  .numbers dd span { font:400 12px var(--sans); margin-left:5px; color:var(--muted); }
+  .project-detail { border-top:1px solid var(--line); margin-top:26px; }
+  .project-detail summary { padding:18px 0; cursor:pointer; font-size:15px; }
+  .project-detail summary span { display:block; font:400 11px var(--mono); color:var(--muted); margin:6px 0 0 18px; }
+  .project-detail > div { padding:0 0 16px; max-width:48em; }
+  .project-detail p:first-child { margin-top:0; }
+  .project-note { margin-top:28px; padding-top:24px; border-top:1px solid var(--line); font-size:14.5px; color:var(--muted); }
+  .lesson-flow { list-style:none; margin-top:30px; }
+  .lesson-flow li { display:grid; grid-template-columns:42px 1fr; gap:16px; padding:18px 0; border-top:1px solid var(--line); }
+  .lesson-flow li > span { font:400 14px var(--mono); color:var(--pulse); padding-top:4px; }
+  .lesson-flow p { color:var(--muted); margin-top:5px; font-size:14px; }
+  .field-note { margin-top:32px; padding:25px 28px; background:var(--surface); border-left:2px solid var(--pulse); }
+  .field-note h3 { margin-top:12px; }
+  .field-note p:not(.eyebrow) { margin-top:12px; font-size:15px; }
+  .field-note .note-meta { color:var(--muted); font-size:13px!important; }
+  .manual-list { margin-top:28px; }
+  .manual-list > div { display:grid; grid-template-columns:150px 1fr; gap:20px; padding:17px 0; border-top:1px solid var(--line); }
+  .manual-list dt { font-size:14px; font-weight:650; }
+  .manual-list dd { font-size:14px; color:var(--muted); }
+  #contact { scroll-margin-top:90px; }
+  @media(max-width:620px) {
+    .project-columns { grid-template-columns:1fr; gap:24px; }
+    .project { margin-top:48px; padding-top:26px; }
+    .project-lead { font-size:15px; }
+    .project-index { gap:12px 20px; }
+    .backbar { padding-left:16px; gap:6px; }
+    .backbar .btn, .backbar button { font-size:11px; padding:7px 10px; }
+    .manual-list > div { grid-template-columns:1fr; gap:6px; }
+    .cv-meta .updated { width:100%; margin-left:0; }
+    .cv-section > h2 { font-size:12px; letter-spacing:.10em; }
+    .kv { grid-template-columns:1fr; }
+    .entry-head .period { margin-left:0; }
+    .field-note { padding:22px; }
+  }
+  @page { size:A4; margin:16mm; }
+  @media print {
+    :root { --paper:#fff; --surface:#fff; --ink:#111; --muted:#444; --faint:#666; --line:#ddd; }
+    [data-theme="dark"] { --paper:#fff; --surface:#fff; --ink:#111; --muted:#444; --faint:#666; --line:#ddd; }
+    .view.active { display:none!important; }
+    #cv { display:block!important; }
+    .sheet { padding:0; }
+    .cv-section { margin-top:24px; }
+    .cv-section > h2 { break-after:avoid; }
+    .entry { margin-top:15px; }
+    .entry li { font-size:10pt; }
+    .cv-intro, .kv, .award { font-size:10pt; }
+    .entry-head h3 { font-size:11pt; }
+    .entry-head .role, .entry-head .period { font-size:9pt; }
+    a { text-decoration:none!important; }
+  }
+
 </style>
 </head>
 <body>
@@ -295,9 +382,9 @@
 <main id="home" class="view active">
   <div class="home-wrap">
     <div class="hero">
-      <p class="eyebrow">이유찬 · Yuchan Lee · Profile</p>
+      <p class="eyebrow">이유찬 / Yuchan Lee / Profile</p>
       <h1>마음을 다루는 상담과,<br>마음을 측정하는 기술 <em>사이</em>에서.</h1>
-      <p class="sub">PEER SUPPORT · COUNSELING · DIGITAL MENTAL HEALTH</p>
+      <p class="sub">COUNSELING / EDUCATION / DIGITAL MENTAL HEALTH</p>
     </div>
 
     <!-- 라이트: 초원 위 민들레 씨 / 다크: 밤의 반딧불이. 카드에 호버하면 STORY/CV로 모임 -->
@@ -322,330 +409,27 @@
 
     <div class="readings">
       <a class="reading story" href="#about">
-        <p class="eyebrow">Narrative — 이야기로 읽기</p>
-        <h2>대외활동 버전</h2>
-        <p>어떤 활동을 어떤 마음으로 해왔는지, 사람과 활동 중심의 소개. 대외활동·네트워킹용.</p>
-        <span class="go">소개 보기 →</span>
+        <p class="eyebrow">Projects / 실제로 한 일</p>
+        <h2>프로젝트와 활동</h2>
+        <p>수업과 모임을 운영하고, 조사와 대화를 바탕으로 직접 만든 자료와 서비스를 소개합니다.</p>
+        <span class="go">프로젝트 보기 →</span>
       </a>
       <a class="reading record" href="#cv">
-        <p class="eyebrow">Record — 기록으로 읽기</p>
-        <h2>CV 버전</h2>
-        <p>학력·연구·경력을 정식 이력 형식으로 정리한 기록. 학술·연구·지원용, PDF 저장 지원.</p>
-        <span class="go">CV 보기 →</span>
+        <p class="eyebrow">Resume / 이력 한눈에 보기</p>
+        <h2>이력서</h2>
+        <p>학력과 활동 이력, 연구와 발표, 수상 및 자격을 정리했습니다. PDF로 저장할 수 있습니다.</p>
+        <span class="go">이력서 보기 →</span>
       </a>
     </div>
 
-    <p class="home-foot"><a href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a></p>
+    <p class="home-update">상담학 전공 / 바이오헬스 인공지능 복수전공 <span>2026.11.28 업데이트</span></p><p class="home-foot"><a href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a></p>
   </div>
 </main>
 
-<!-- ════════ CV ════════ -->
-<div id="cv" class="view">
-  <nav class="backbar no-print">
-    <button onclick="location.hash=''">← HOME</button>
-    <span class="spacer"></span>
-    <button onclick="window.print()">PDF로 저장</button>
-  </nav>
-  <div class="container">
-    <article class="sheet">
-      <header class="cv-head">
-        <h1>이유찬 <span class="en">YUCHAN LEE</span></h1>
-        <svg class="mini-signal" viewBox="0 0 150 14" aria-hidden="true">
-          <circle cx="4" cy="5" r="1.8"/><circle cx="16" cy="10" r="1.8"/><circle cx="28" cy="3" r="1.8"/>
-          <circle cx="42" cy="8" r="1.8"/><circle cx="56" cy="5" r="1.8"/>
-          <circle class="s" cx="72" cy="7" r="2.4"/>
-          <circle cx="94" cy="7" r="1.8"/><circle cx="106" cy="7" r="1.8"/><circle cx="118" cy="7" r="1.8"/>
-          <circle cx="130" cy="7" r="1.8"/><circle cx="142" cy="7" r="1.8"/>
-        </svg>
-        <div class="cv-meta">
-          <span><a href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a></span>
-          <span>Yongin, Gyeonggi-do, Republic of Korea</span>
-          <span class="updated">UPDATED JUL 2026</span>
-        </div>
-      </header>
 
-      <section class="cv-section reveal">
-        <h2>Education</h2>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>단국대학교 상담학과</h3>
-            <span class="period">2024 – PRESENT</span>
-          </div>
-          <ul>
-            <li>주전공: 상담학 (Counseling)</li>
-            <li>복수전공: 바이오헬스 인공지능 (Biohealth AI)</li>
-            <li>부전공: 심리치료학 (Psychology and Psychotherapy)</li>
-            <li>마이크로디그리: 미래사회상담혁신인재 (Future Society Counseling Innovator)</li>
-            <li>GPA: 4.21 / 4.5 (수강학점: 121)</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="cv-section reveal">
-        <h2>Research Interests</h2>
-        <ul>
-          <li>치료적 관계와 상담성과 측정</li>
-          <li>디지털 정신건강 개입 및 디지털 치료제(DTx) 효과성 평가</li>
-          <li>디지털 표현형·정신생리학적 측정의 정신건강 연구 적용</li>
-          <li>청소년·청년 피어서포트 모델</li>
-        </ul>
-      </section>
-
-      <section class="cv-section reveal">
-        <h2>Research &amp; Program Experience</h2>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>NEMO (고민메이트·마인드링커)</h3><span class="role">연구팀장</span>
-            <span class="period">2025.12 – PRESENT</span>
-          </div>
-          <ul>
-            <li>피어서포트 서비스의 역할 범위, 위험 대응 및 윤리 기준 검토</li>
-            <li>외부 피어서포터 대상 상담윤리·기초기법·실습 교육 기획안 작성 중</li>
-            <li>임상·상담심리 전문가 자문 예정</li>
-          </ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>국립정신건강센터 영마인드링크 3기</h3><span class="role">단국대학교 죽전캠퍼스 21팀 팀장</span>
-            <span class="period">2026.05 – PRESENT</span>
-          </div>
-          <ul>
-            <li>캠퍼스 정신건강 지원 환경 진단 및 대학생 주도 자조모임 모델 기획</li>
-            <li>6개 영역 30개 지표 평가와 공개자료 검증 총괄</li>
-            <li>자조모임 퍼실리테이터 교육, 운영 가이드북 및 전국 캠페인 '마음비행' 기획</li>
-          </ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>국립정신건강센터 영마인드링크 1기</h3><span class="role">서포터즈 팀장</span>
-            <span class="period">2024.05 – 2024.09</span>
-          </div>
-          <ul>
-            <li>청년 대상 4주 트라우마 회복 지원 프로그램 온·오프라인 회기 기획 및 운영</li>
-            <li>참여자 만족도 조사 및 운영 결과 평가</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="cv-section reveal">
-        <h2>Teaching Experience</h2>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>경기도 공유학교 프로그램</h3><span class="role">보조강사</span>
-            <span class="period">2025.07 – 2025.10</span>
-          </div>
-          <ul>
-            <li>중학생 대상 4주 정서회복 프로그램 운영</li>
-            <li>대처양식 회기 기획 및 주진행, 1–3주차 참여자 활동 지원</li>
-          </ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>청솔의 집</h3><span class="role">공동체 이해 교육 강사</span>
-            <span class="period">2026.07</span>
-          </div>
-          <ul>
-            <li>체험형 교육 진행(차이·관점 이해, 공동체 협력)</li>
-          </ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>상담학 전공 및 진로 강연</h3>
-            <span class="period">2024 – 2025</span>
-          </div>
-          <ul>
-            <li>은평중학교·신도중학교·동명여자고등학교 중·고등학생 대상 강연</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="cv-section reveal">
-        <h2>Relevant Coursework</h2>
-        <dl class="kv">
-          <dt>상담 및 임상</dt><dd>상담이론과 실제 · 상담면접 · 상담실습 및 사례연구1 · 성격의 이해 · 심리검사</dd>
-          <dt>통계·연구방법론</dt><dd>바이오헬스논문연구 · 바이오헬스 통계적 데이터분석 · 생체신호기계학습실습</dd>
-          <dt>디지털멘탈헬스케어</dt><dd>소프트웨어형디지털치료제 · AI헬스케어효과평가</dd>
-          <dt>신경생리</dt><dd>뇌과학과 상담 · 생체신호의 라이브러리 · 예술과 인지과학 · 신경미학개론</dd>
-        </dl>
-      </section>
-
-      <section class="cv-section reveal">
-        <h2>Projects</h2>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>COSS DTx — 바이오헬스 JUMP UP Challenge 경진대회</h3><span class="role">팀장</span>
-            <span class="period">2026.05 – 06</span>
-          </div>
-          <ul>
-            <li>임산부 금연 디지털 치료제 프로토타입 기획 및 구현 총괄</li>
-            <li>동기강화상담(MI)·인지행동치료(CBT) 기반 개입 구조 및 대화 시나리오 설계</li>
-            <li>8단계 의도분류, 위험상황 대응 필터 및 128개 사례 자동평가 체계 구현</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- TODO: 숙련도와 실제 사용 근거를 정리한 뒤 Skills 섹션 추가 -->
-
-      <section class="cv-section reveal">
-        <h2>Honors &amp; Awards</h2>
-        <div class="award"><span class="year">2025.08</span><div><b>우수상</b>, Best Practice 공모전 <span>— 단국대학교 교육혁신원</span></div></div>
-        <div class="award"><span class="year">2022.12</span><div><b>최우수상</b>, 학교폭력 예방 또래상담 우수사례 공모전 <span>— 교육부·여성가족부 주최, 한국청소년상담복지개발원 주관</span></div></div>
-      </section>
-
-      <section class="cv-section reveal">
-        <h2>Certifications</h2>
-        <div class="award"><span class="year">2026.03</span><div><b>AI활용능력전문가 2급</b></div></div>
-      </section>
-
-      <section class="cv-section reveal">
-        <h2>Extracurricular Activities</h2>
-        <div class="entry">
-          <div class="entry-head"><h3>국립중앙청소년디딤센터</h3><span class="role">멘토</span><span class="period">2025.12 – PRESENT</span></div>
-          <ul><li>정서·행동 어려움 청소년 대상 11박 12일 치유과정 생활 및 공동체 활동 지원</li></ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>한국대학생심리학회</h3><span class="role">스터디 운영자</span><span class="period">2025.12 – PRESENT</span></div>
-          <ul><li>대상관계이론 및 상담기법 스터디 기획·운영, 상담실습 구성 및 진행</li></ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>우리상담연구회</h3><span class="role">부원</span><span class="period">2025.03 – PRESENT</span></div>
-          <ul><li>상담·심리학 논문 발제 및 토론</li></ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>서현유스센터 상담심리지원단</h3><span class="role">팀원</span><span class="period">2025.03 – 2025.12</span></div>
-          <ul><li>고등학교 Wee클래스에서 주 1회 1:1 정서멘토링</li></ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>상담기획학술동아리 PCP</h3><span class="role">연구팀원</span><span class="period">2024.02 – 2024.11</span></div>
-          <ul>
-            <li>집단상담 프로그램 개발 문헌 탐색 및 요약</li>
-            <li>지도자 감독 하 PITR 기반 평가 보조, 추가질문 제안 및 행동관찰 기록</li>
-          </ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>경기도 장애인재활협회 성장멘토링</h3><span class="role">멘토</span><span class="period">2024.08 – 2024.11</span></div>
-          <ul><li>가정방문 멘토링 월 4회 및 여름방학 합숙 캠프 인솔</li></ul>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>멘탈헬스코리아</h3><span class="role">피어스페셜리스트 양성과정 수료</span><span class="period">2022.05</span></div>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>솔리언 또래상담</h3><span class="role">또래상담부 부장</span><span class="period">2021.05 – 2023.12</span></div>
-          <ul><li>또래상담자 교육, 애플데이 및 교내 아웃리치 활동 기획·운영</li></ul>
-        </div>
-      </section>
-    </article>
-    <p class="site-foot no-print">© 2026 YUCHAN LEE</p>
-  </div>
-</div>
-
-<!-- ════════ 대외활동 ════════ -->
-<div id="about" class="view">
-  <nav class="backbar no-print">
-    <button onclick="location.hash=''">← HOME</button>
-  </nav>
-  <div class="container">
-    <section class="about-hero">
-      <p class="quote">마음을 다루는 상담과,<br>마음을 측정하는 기술 사이에서</p>
-      <svg class="mini-signal" viewBox="0 0 150 14" aria-hidden="true">
-        <path d="M 0 7 C 8 3, 16 11, 24 7 S 40 3 48 7 L 56 7 L 60 1 L 64 13 L 68 7 H 82 V 4 H 96 V 10 H 110 V 5 H 124 V 9 H 138 V 7 H 150"/>
-      </svg>
-      <p class="sub">PEER SUPPORT · COUNSELING · DIGITAL MENTAL HEALTH</p>
-      <p class="intro">
-        안녕하세요, <b>이유찬</b>입니다. 전통적인 상담(대상관계, 내담자의 주관적 세계)과
-        <b>디지털 정신건강</b>(신경생리학적 측정, 디지털마커, 디지털 개입)을 잇는 길을 탐색하고 있습니다.
-        청소년과 청년의 곁에서 <b>또래상담·멘토링·정신건강 프로그램</b>을 기획하고 진행하며,
-        사람의 마음에 가장 가까운 자리에서 배우고 있습니다.
-      </p>
-    </section>
-
-    <section class="about-section reveal">
-      <header><h2>하는 일</h2></header>
-      <div class="work-grid">
-        <div class="work">
-          <h3>🤝 피어서포트 &amp; 또래상담</h3>
-          <p>멘탈헬스코리아 피어스페셜리스트 양성과정 수료. NEMO '고민메이트' 연구팀장(CRO)으로 피어서포트의 역할 범위·윤리 기준을 검토하고 외부 피어 교육 기획안을 작성 중</p>
-        </div>
-        <div class="work">
-          <h3>🎤 청소년 멘토링 &amp; 강연</h3>
-          <p>국립중앙청소년디딤센터 멘토, 중·고교 전공강연 및 1:1 정서멘토링</p>
-        </div>
-        <div class="work">
-          <h3>🧩 정신건강 프로그램 기획·운영</h3>
-          <p>정서회복·지지집단 프로그램 기획 및 운영, 참여자 만족도 조사와 운영 결과 평가</p>
-        </div>
-        <div class="work">
-          <h3>💻 디지털 멘탈헬스</h3>
-          <p>임산부 금연 지원 DTx 경진대회 프로토타입에서 심리학적 개입 설계 및 구현</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-section reveal">
-      <header><h2>주요 활동</h2></header>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-head"><h3>국립정신건강센터 영마인드링크 3기</h3><span class="meta">단국대학교 죽전캠퍼스 21팀 팀장</span><span class="period">2026 –</span></div>
-          <p>캠퍼스 정신건강 지원 환경 진단(6개 영역 30개 지표)과 대학생 주도 자조모임 모델 기획, 전국 캠페인 '마음비행' 기획</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head"><h3>COSS DTx 프로젝트</h3><span class="meta">팀장</span><span class="period">2026</span></div>
-          <p>임산부 금연 지원 프로토타입 구현 및 MI·CBT 기반 심리학적 개입 설계</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head"><h3>NEMO — 고민메이트 · 마인드링커</h3><span class="meta">연구팀장(CRO)</span><span class="period">2025 –</span></div>
-          <p>피어서포트의 역할 범위·윤리 기준 검토 및 외부 피어 교육 기획안 작성 중. 임상·상담심리 전문가 자문 예정</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head"><h3>국립중앙청소년디딤센터</h3><span class="meta">멘토</span><span class="period">2025 –</span></div>
-          <p>정서·행동 어려움이 있는 청소년의 11박 12일 치유과정 생활 및 공동체 활동 지원</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head"><h3>한국대학생심리학회</h3><span class="meta">스터디장</span><span class="period">2025 –</span></div>
-          <p>현대 정신분석학(대상관계이론)·상담의 기술 스터디 개설, 포스터 발표 및 상담실습</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head"><h3>경기도 공유학교 프로그램(단국대)</h3><span class="meta">보조강사</span><span class="period">2025</span></div>
-          <p>중학생 정서회복 프로그램 — 대처양식 파트 전체 기획 및 주진행</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head"><h3>국립정신건강센터 영마인드링크 1기</h3><span class="meta">서포터즈 팀장</span><span class="period">2024</span></div>
-          <p>청년 대상 트라우마 회복 지원 프로그램 4주 운영, 참여자 만족도 조사 및 운영 결과 평가</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-section reveal">
-      <header><h2>수상</h2></header>
-      <div class="award"><span class="year">2025</span><div><b>Best Practice 공모전 우수상</b> <span>— 단국대학교 교육혁신원</span></div></div>
-      <div class="award"><span class="year">2022</span><div><b>학교폭력 예방 또래상담 우수사례 공모전 최우수상</b> <span>— 교육부·여성가족부 주최</span></div></div>
-    </section>
-
-    <section class="about-section reveal">
-      <header><h2>학력</h2></header>
-      <table class="edu-table">
-        <thead><tr><th>구분</th><th>전공</th></tr></thead>
-        <tbody>
-          <tr><th>주전공</th><td>상담학 (Counseling)</td></tr>
-          <tr><th>복수전공</th><td>바이오헬스 인공지능 (Biohealth AI)</td></tr>
-          <tr><th>부전공</th><td>심리치료학 (Psychology and Psychotherapy)</td></tr>
-          <tr><th>마이크로디그리</th><td>미래사회상담혁신인재 (Future Society Counseling Innovator)</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="about-section reveal">
-      <header><h2>연락하기</h2></header>
-      <div class="contact-row">
-        <a class="mail" href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a>
-        <button class="btn" id="copyBtn">이메일 복사</button>
-      </div>
-    </section>
-
-    <p class="site-foot">© 2026 YUCHAN LEE · COUNSELING × DIGITAL MENTAL HEALTH</p>
-  </div>
-</div>
-
+<div id="cv" class="view"><nav class="backbar no-print" aria-label="이력서 메뉴"><a class="btn" href="#home">← HOME</a><a class="btn" href="#about">프로젝트</a><span class="spacer"></span><button onclick="window.print()">PDF로 저장</button></nav><div class="container"><article class="sheet"><header class="cv-head"><h1>이유찬 <span class="en">YUCHAN LEE</span></h1><p class="cv-intro">교육 프로그램 운영과 아동 및 청소년 멘토링, 디지털 정신건강 프로젝트를 해왔습니다.</p><div class="cv-meta"><a class="mail" href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a><span class="updated">UPDATED 2026.11.28</span></div></header><section class="cv-section"><h2>Education <small>학력</small></h2><div class="entry"><div class="entry-head"><h3>단국대학교 상담학과</h3><span class="role">재학</span><span class="period">2024.03 ~ 현재</span></div><ul><li>바이오헬스 인공지능전공 복수전공, 심리치료학전공 부전공</li><li>2029년 8월 졸업 예정 / 누적 평점 4.21 / 4.5</li></ul></div></section><section class="cv-section"><h2>Program &amp; Teaching <small>교육과 운영</small></h2><div class="entry"><div class="entry-head"><h3>영마인드링크 3기</h3><span class="role">단국대 죽전팀 팀장</span><span class="period">2026.05 ~ 2026.11</span></div><ul><li>5인 팀을 이끌며 양 캠퍼스 마음건강 실태조사 총괄. 유효 응답 167건 분석 및 보고서 공개</li><li>교내외 도움 정보를 안내하는 챗봇, 마음점검 콘텐츠 7종과 홈페이지 개발 및 운영</li><li>진행자 내부 교육과 소규모 모임 5회 운영. 모집의 어려움을 나누는 6개 팀 운영 교류회 주최</li><li>학교와 공간 및 비품 지원 협의 후 양 캠퍼스 공동 부스 2회 운영. 다음 기수 인수인계 기록 작성</li></ul></div><div class="entry"><div class="entry-head"><h3>NEMO 고민메이트, 마인드링커</h3><span class="role">연구팀장</span><span class="period">2025.12 ~ 현재</span></div><ul><li>또래상담자의 역할 범위와 위기 상황 대응 기준 검토, 온오프라인 또래상담 제공</li><li>상담 선호를 묻는 C-NIP 척도 기반 내담자와 상담자 매칭 기능 개발 참여</li><li>첫 마음지기 세미나의 60분 교류 세션 설계와 진행, 질의응답 담당</li></ul></div><div class="entry"><div class="entry-head"><h3>자치교육 사회적협동조합 길잡이</h3><span class="role">사회혁신국 조합원</span><span class="period">2026.05 ~ 현재</span></div><ul><li>진로멘토링 멘토 교육 매뉴얼 제작. 윤리, 위기상황 보고와 연계, 멘토링 실천의 3개 영역 구성</li><li>청소년 정책예산학교 운영 지원과 청솔의 집 출강 참여</li></ul></div><div class="entry"><div class="entry-head"><h3>경기공유학교 마음 성장 프로그램</h3><span class="role">보조강사, 4회기 기획 및 주진행</span><span class="period">2025.07 ~ 2025.10</span></div><ul><li>중학생 대상 정서회복 프로그램 1~3회기 보조 진행</li><li>마지막 160분 수업 기획과 주진행. 수업안, PPT 46장, 재료 예산안 제작</li></ul></div><div class="entry"><div class="entry-head"><h3>서현유스센터 상담심리지원단</h3><span class="role">정서멘토</span><span class="period">2025.03 ~ 2025.12</span></div><ul><li>양영디지털고 Wee클래스에서 주 1회 일대일 정서멘토링</li><li>매 회기 개입 내용과 학생 반응, 다음 회기 계획을 보고서로 기록. 센터 행사와 청소년 축제 부스 기획 참여</li></ul></div><div class="entry"><div class="entry-head"><h3>경기도 장애인재활협회 성장멘토링</h3><span class="role">멘토</span><span class="period">2024.08 ~ 2024.11</span></div><ul><li>장애가정 아동 대상 월 4회 가정방문 멘토링과 회기 보고서 작성</li><li>여름방학 합숙 캠프 인솔교사 참여</li></ul></div><div class="entry"><div class="entry-head"><h3>은평구 청소년진로직업체험지원센터</h3><span class="role">상담학 전공멘토</span><span class="period">2024.05 ~ 2024.11</span></div><ul><li>중고등학교 전공강연, 전공박람회 부스 운영과 진로 상담</li><li>공식 활동 종료 후 2025년 추가 요청으로 2회 참여</li></ul></div><div class="entry"><div class="entry-head"><h3>영마인드링크 1기 세렌디피티</h3><span class="role">팀장</span><span class="period">2024.05 ~ 2024.09</span></div><ul><li>청년 4명 대상 대면 및 온라인 집단 프로그램 3회기, 총 6시간 운영</li><li>참여자 평가에서 회복탄력성 평균 172점에서 187.3점, 만족도 4.7/5점 기록</li><li>수원 시민 47명 대상 정신건강 자가진단과 프로그램 홍보 진행</li></ul></div></section><section class="cv-section"><h2>Research &amp; Projects <small>연구와 제작</small></h2><div class="entry"><div class="entry-head"><h3>반복적 음주 권유 대처 연습 시뮬레이션</h3><span class="role">제1저자, 설계와 웹 시제품 제작</span><span class="period">2026.10 ~ 2026.11</span></div><ul><li>거절 뒤에도 이어지는 권유를 연습하는 LLM 대화형 시뮬레이션 설계 및 구현</li><li>상대 반응 3조건, 대화 돌아보기와 재연습 기능 구성. 자동 시험 101개로 대화 흐름 점검</li><li>한국디지털콘텐츠학회 추계 학술대회 논문집 게재 및 포스터 직접 발표</li><li><a href="https://dtx-rho.vercel.app/rehearsal/" target="_blank" rel="noopener noreferrer">대화 시제품 <span aria-hidden="true">↗</span></a></li></ul></div><div class="entry"><div class="entry-head"><h3>성별 경험과 스트레스, 회복력 연구</h3><span class="role">제1저자</span><span class="period">2026.09 ~ 현재</span></div><ul><li>성별소수자 청년 대상 IRB 승인 설문연구. 문항 구성과 검토 진행</li><li>검토자 3인의 의견과 파일럿 응답 19건의 분석을 반영해 문항 수정</li><li>연구 안내 웹페이지 제작 및 본설문 참여자 모집</li></ul></div><div class="entry"><div class="entry-head"><h3>도담실 임산부 금연 지원 서비스</h3><span class="role">COSS DTx 팀장</span><span class="period">2026.05 ~ 2026.06</span></div><ul><li>동기강화상담과 인지행동치료를 참고한 개입 흐름 설계, AI 코딩 도구로 웹 시제품 구현</li><li>팀원 피드백 15개 항목을 반영해 메인 화면, 재흡연 메시지, 글자와 버튼 수정</li></ul></div><div class="entry"><div class="entry-head"><h3>말하기 반응 기록실</h3><span class="role">심리검사 수업 팀 프로젝트, 웹 제작 담당</span><span class="period">2026.11 ~ 현재</span></div><ul><li>평가 및 비평가 상황의 음성과 설문을 수집하고 발화 시작 시간과 침묵 비율을 비교하는 시제품 제작</li><li>수업에서 측정 방식과 해석 검토 중. <a href="https://voice-response-lab-dku4.ninininininina2002.chatgpt.site/" target="_blank" rel="noopener noreferrer">시제품 <span aria-hidden="true">↗</span></a></li></ul></div></section><section class="cv-section"><h2>Academic Activities <small>학술활동</small></h2><div class="entry"><div class="entry-head"><h3>한국대학생심리학회</h3><span class="role">스터디 운영</span><span class="period">2025.12 ~ 현재</span></div><ul><li>대상관계이론과 상담의 기술 스터디 개설 및 운영, 상담실습 진행</li><li>건강심리학 스터디 참여와 9.5기 총발표회 포스터 발표</li></ul></div><div class="entry"><div class="entry-head"><h3>상담기획학술동아리 PCP</h3><span class="role">연구팀원</span><span class="period">2024.02 ~ 2024.11</span></div><ul><li>집단상담 프로그램의 근거 논문 탐색과 요약, 참여자 평가 면담과 행동 관찰 보조</li></ul></div></section><section class="cv-section"><h2>Tools <small>사용 도구</small></h2><dl class="kv"><dt>문서와 운영 자료</dt><dd>Excel, Google Sheets, PowerPoint, Notion으로 조사 정리, 수업안과 운영 문서 작성</dd><dt>AI 코딩 도구</dt><dd>요구사항과 대화 흐름을 설계하고 웹 시제품 구현 및 동작 점검</dd></dl></section><section class="cv-section"><h2>Honors &amp; Awards <small>수상</small></h2><div class="award"><span class="year">2025.08</span><div><b>Best Practice 공모전 우수상</b><br><span>단국대학교 교육혁신원</span></div></div>
+<div class="award"><span class="year">2022.12</span><div><b>학교폭력 예방 또래상담 우수사례 공모전 최우수상</b><br><span>충청북도교육감 수여</span></div></div></section><section class="cv-section"><h2>Credentials <small>자격과 교육</small></h2><dl class="kv"><dt>AI활용능력전문가 2급</dt><dd>엘리트코리아 자격시험평가원 / 2026.02.10</dd><dt>자동차운전면허 1종보통</dt><dd>2023.12.01</dd><dt>멘토 소양교육</dt><dd>국립중앙청소년디딤센터 2박 3일 교육 수료 / 2025.12</dd><dt>TOEIC</dt><dd>555점 / 2025.05.31 응시</dd></dl></section></article><p class="site-foot no-print">© 2026 YUCHAN LEE</p></div></div>
+<div id="about" class="view"><nav class="backbar no-print" aria-label="프로젝트 메뉴"><a class="btn" href="#home">← HOME</a><a class="btn" href="#cv">이력서</a><span class="spacer"></span><a class="btn" href="#about/contact">연락</a></nav><div class="container portfolio"><section class="about-hero"><p class="eyebrow">SELECTED WORK / 2024—2026</p><h1 class="quote">수업을 열고, 사람을 만나고,<br>필요한 도구를 만들었습니다.</h1><p class="intro">상담학을 전공하고 바이오헬스 인공지능을 복수전공하고 있습니다. 청소년 멘토링과 또래 모임을 운영했고, 그 과정에서 필요한 교육안과 안내 서비스를 만들었습니다.</p></section><nav class="project-index" aria-label="대표 프로젝트"><a href="#about/youngmind">영마인드링크</a><a href="#about/teaching">수업과 멘토링</a><a href="#about/nemo">NEMO</a><a href="#about/giljabi">길잡이</a><a href="#about/rehearsal">음주 권유 대처 연습</a><a href="#about/research">연구와 시제품</a></nav><article class="project" id="youngmind"><header class="project-head"><p class="eyebrow">01 / 2026.05 ~ 11</p><h2>학생 마음건강 조사에서<br>안내 서비스와 또래 모임으로</h2><p class="project-role">영마인드링크 3기 단국대 죽전팀 / 5인 팀 팀장</p></header><div class="project-lead"><p>양 캠퍼스 학생의 유효 응답 167건을 분석했습니다. 상담 신청 절차를 안다는 응답은 21.6%였습니다. 조사에서 드러난 정보 부족을 줄이기 위해 기관 이용 안내 챗봇과 마음점검 콘텐츠, 홈페이지를 만들었습니다.</p></div><figure class="project-figure"><img src="assets/youngmind-home.png" width="1265" height="712" loading="lazy" alt="도움 정보와 모임 안내를 담은 영마인드링크 홈페이지"><figcaption>직접 개발한 홈페이지. 도움 정보와 모임 안내를 한곳에 담았습니다.</figcaption></figure><div class="project-links"><a href="https://youngmind-tests.vercel.app/public/reports/dankook-student-mental-health-report-2026.pdf" target="_blank" rel="noopener noreferrer">조사 보고서 <span aria-hidden="true">↗</span></a><a href="https://youngmind-tests.vercel.app/" target="_blank" rel="noopener noreferrer">홈페이지 <span aria-hidden="true">↗</span></a><a href="https://youngmind-tests.vercel.app/help/chat" target="_blank" rel="noopener noreferrer">안내 챗봇 <span aria-hidden="true">↗</span></a><a href="https://youngmind-tests.vercel.app/tests" target="_blank" rel="noopener noreferrer">마음점검 콘텐츠 <span aria-hidden="true">↗</span></a></div><div class="project-columns"><section><h3>직접 만든 안내 서비스</h3><p>기관 안내 챗봇, 마음점검 콘텐츠 7종과 홈페이지를 개발하고 운영했습니다.</p><dl class="numbers"><div><dt>홈페이지 조회</dt><dd>970<span>회</span></dd></div><div><dt>마음점검 완료</dt><dd>200<span>회</span></dd></div><div><dt>챗봇 대화</dt><dd>32<span>건</span></dd></div></dl></section><section><h3>함께 활동하며 시작하는 모임</h3><p>깊은 이야기를 바로 꺼내지 않아도 되도록 산책과 만들기로 모임을 구성했습니다. 진행자 교육안을 검토하고 팀원 3명에게 내부 교육을 진행했습니다.</p><p>팀에서 모임 5회를 운영했고, 운영진을 제외한 11명이 참여했습니다.</p></section></div><details class="project-detail"><summary>모집이 어려웠을 때 한 일과 캠페인 운영</summary><div><p>모임을 열어도 참여자가 잘 모이지 않았습니다. 다른 대학 팀과 선배 기수가 운영 경험을 나누도록 교류회를 주최했고, 저희 팀을 포함해 6개 팀이 모였습니다. 활동 내용이 홍보물에서 바로 보여야 한다는 피드백과 모집 경험을 나누었습니다.</p><p>캠페인은 학교와 공간 및 비품 지원을 협의해 양 캠퍼스에서 2회 운영했습니다. 부스 직후 설문 172건 중 긍정적인 대화를 나눴다는 응답은 93.0%였습니다. 마친 일과 남은 일을 나누어 다음 기수에 넘길 기록도 남겼습니다.</p></div></details></article><article class="project" id="teaching"><header class="project-head"><p class="eyebrow">02 / 2025.07 ~ 10</p><h2>감정을 알아차리고<br>직접 조절해 보는 수업</h2><p class="project-role">경기공유학교 마음 성장 프로그램 / 보조강사, 마지막 회기 기획 및 주진행</p></header><div class="project-lead"><p>중학생 대상 4회기 프로그램에서 마지막 160분 수업을 맡았습니다. 앞선 1~3회기를 보조하고, 마지막 수업의 활동과 순서, 수업안과 PPT 46장, 재료 예산안을 준비했습니다.</p></div><ol class="lesson-flow"><li><span>01</span><div><h3>감정 알아차리기</h3><p>감정 맞추기 게임으로 시작하고 감정이 하는 일을 설명했습니다.</p></div></li><li><span>02</span><div><h3>몸에서 느끼는 감정 그리기</h3><p>감정이 느껴지는 위치를 그리고 서로 다르게 느낀다는 점을 나눴습니다.</p></div></li><li><span>03</span><div><h3>내 조절 방식 살피기</h3><p>검사와 나눔으로 각자의 방식을 살펴보고 다른 조절 방법을 다뤘습니다.</p></div></li><li><span>04</span><div><h3>일상에서 다시 해 볼 활동</h3><p>명상을 해 보고 힘들 때 자신에게 건넬 말을 긍정카드에 적었습니다.</p></div></li></ol><aside class="field-note"><p class="eyebrow">MENTORING / 2024—2025</p><h3>학생의 관심사에서 대화 시작하기</h3><p>자신의 이야기를 잘 꺼내지 않던 학생이 있었습니다. 학생이 흥미를 보이는 포켓몬과 연관지어 대화를 이어가며 생활환경을 파악했습니다.</p><p class="note-meta">서현유스센터에서 주 1회 정서멘토링, 경기도 장애인재활협회에서 월 4회 가정방문 멘토링을 진행했습니다. 매 회기 개입 내용과 반응, 다음 회기 계획을 기록했습니다.</p></aside></article><article class="project" id="nemo"><header class="project-head"><p class="eyebrow">03 / 2025.12 ~ 현재</p><h2>또래상담자의 역할과<br>상담자 매칭을 검토하는 일</h2><p class="project-role">NEMO 고민메이트, 마인드링커 / 연구팀장</p></header><div class="project-columns"><section><h3>또래상담과 위기 대응</h3><p>온오프라인 또래상담을 제공하며, 고민메이트에서 또래상담자가 맡을 수 있는 역할 범위와 위기 상황의 대응 기준을 검토했습니다.</p></section><section><h3>내담자와 상담자 매칭</h3><p>상담에 대한 선호를 묻는 C-NIP 척도 응답을 바탕으로 내담자와 상담자를 연결하는 기능 개발에 참여하고 있습니다.</p></section></div><div class="project-note"><h3>처음 만난 또래상담자들을 위한 세미나</h3><p>서로를 알아간 뒤 활동을 시작한 이유와 필요한 규칙을 나누도록 60분 교류 세션을 구성했습니다. 교류 활동과 질의응답을 진행하고 참여자의 동기와 규칙 아이디어를 모았습니다.</p></div></article><article class="project" id="giljabi"><header class="project-head"><p class="eyebrow">04 / 2026.05 ~ 현재</p><h2>멘토가 활동 전에<br>살펴볼 교육 매뉴얼</h2><p class="project-role">자치교육 사회적협동조합 길잡이 / 사회혁신국 조합원</p></header><div class="project-lead"><p>채팅으로 청소년을 만나는 멘토가 어디까지 도울 수 있고, 어떤 상황에서 운영진에게 알려야 하는지 판단할 수 있도록 교육 매뉴얼을 만들었습니다.</p></div><dl class="manual-list"><div><dt>윤리와 역할</dt><dd>멘토가 맡을 수 있는 역할과 활동에서 지킬 기준</dd></div><div><dt>위기 대응과 보고</dt><dd>위기 3단계, 6가지 상황별 대응 문구와 보고 시점, 외부 기관 연락처</dd></div><div><dt>멘토링 실천</dt><dd>시작부터 마무리까지의 채팅 예시와 진로 고민 4가지 유형별 대응</dd></div></dl><p class="project-note">교육안 제작 외에도 청소년 정책예산학교 운영을 지원하고 청솔의 집 출강에 참여했습니다.</p></article><article class="project" id="rehearsal"><header class="project-head"><p class="eyebrow">05 / 2026.10 ~ 11</p><h2>한 번 거절한 뒤에도<br>권유가 이어진다면</h2><p class="project-role">음주 권유 대처 연습 시뮬레이션 / 제1저자, 설계와 웹 시제품 제작</p></header><div class="project-lead"><p>사용자의 거절에 상대가 다시 반응하는 대화 도구를 만들었습니다. 상대가 거절을 수용하는 경우, 친근하게 재설득하는 경우, 관계를 내세워 압박하는 경우로 나누어 연습할 수 있게 했습니다.</p></div><figure class="project-figure rehearsal-figure"><img src="assets/rehearsal.jpg" width="860" height="488" loading="lazy" alt="음주 권유 대화 화면과 연습을 돌아보고 다시 시도하는 화면"><figcaption>논문에 수록한 시제품 화면. 대화를 마친 뒤 자신의 표현을 돌아보고 다시 연습할 수 있습니다.</figcaption></figure><div class="project-links"><a href="https://dtx-rho.vercel.app/rehearsal/" target="_blank" rel="noopener noreferrer">대화 시제품 <span aria-hidden="true">↗</span></a></div><div class="project-columns"><section><h3>설계하고 점검한 부분</h3><p>재권유 규칙과 대화 돌아보기, 재연습 흐름을 설계하고 AI 코딩 도구로 구현했습니다. 자동 시험 101개로 대화 흐름을 점검하며 생성과 검수 규칙을 보완했습니다.</p></section><section><h3>논문과 포스터 발표</h3><p>제1저자로 한국디지털콘텐츠학회 추계 학술대회 논문집에 게재하고 포스터를 직접 발표했습니다.</p></section></div></article><section class="project" id="research"><header class="project-head"><p class="eyebrow">ONGOING &amp; EARLIER WORK</p><h2>이어서 하는 연구와 제작</h2></header><details class="project-detail" open><summary>성별 경험과 스트레스, 회복력 연구 <span>2026.09 ~ 현재</span></summary><div><p>성별소수자 청년의 성별 경험과 스트레스, 회복력의 관계를 살펴보는 IRB 승인 연구에 제1저자로 참여하고 있습니다.</p><p>검토자 3인의 의견과 파일럿 응답 19건의 분석을 바탕으로 문항과 선택지를 고쳤습니다. 직접 만든 안내 웹페이지로 본설문 참여자를 모집하고 있습니다.</p></div></details><details class="project-detail"><summary>말하기 반응 기록실 <span>2026.11 ~ 현재</span></summary><div><p>심리검사 수업 팀 프로젝트에서 평가 및 비평가 상황의 말하기 반응을 기록하는 웹 시제품을 만들었습니다. 각 상황에 3개 과제를 두고 음성과 설문을 수집하며, 발화 시작 시간과 침묵 비율을 비교하도록 구현했습니다. 수업에서 측정 방식과 해석을 검토하고 있습니다.</p><figure class="project-figure"><img src="assets/speaking-lab.png" width="1265" height="712" loading="lazy" alt="말하기 과제와 기록 방식을 선택하는 시제품 화면"></figure><div class="project-links"><a href="https://voice-response-lab-dku4.ninininininina2002.chatgpt.site/" target="_blank" rel="noopener noreferrer">말하기 시제품 <span aria-hidden="true">↗</span></a></div></div></details><details class="project-detail"><summary>도담실 임산부 금연 지원 서비스 <span>2026.05 ~ 06</span></summary><div><p>COSS DTx 팀장으로 동기강화상담과 인지행동치료를 참고한 개입 흐름을 설계하고 웹 시제품을 구현했습니다. 팀원 피드백 15개 항목을 반영해 메인 화면을 단순화하고, 재흡연을 탓하지 않는 메시지와 큰 글자 및 버튼을 적용했습니다.</p></div></details><details class="project-detail"><summary>영마인드링크 1기 세렌디피티 <span>2024.05 ~ 09</span></summary><div><p>청년 4명을 대상으로 대면과 온라인을 잇는 집단 프로그램을 3회기, 총 6시간 운영했습니다. 3명이 전 회기에 참여했으며, 참여자 평가에서 회복탄력성 평균은 172점에서 187.3점으로, 프로그램 만족도는 4.7/5점으로 기록되었습니다.</p><p>수원 시민 47명을 만나는 정신건강 자가진단과 프로그램 홍보도 진행했습니다.</p></div></details></section><section class="about-section" id="contact"><header><h2>연락하기</h2></header><div class="contact-row"><a class="mail" href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a><button class="btn" id="copyBtn">이메일 복사</button></div><p class="site-foot">© 2026 YUCHAN LEE / UPDATED 2026.11.28</p></section></div></div>
 <script>
   // ── 반딧불이: 평소엔 떠다니고, 호버하면 STORY / CV 글자로 모임 ──
   const field = document.getElementById('field');
@@ -843,11 +627,13 @@
   // ── 해시 라우팅 ──
   const views = ['home', 'cv', 'about'];
   function route() {
-    const target = location.hash.replace('#', '') || 'home';
+    const [target, anchor] = (location.hash.slice(1) || 'home').split('/');
     const id = views.includes(target) ? target : 'home';
     if (id !== 'home') applyScrollPreview('float', true);
     views.forEach(v => document.getElementById(v).classList.toggle('active', v === id));
-    window.scrollTo(0, 0);
+    window.scrollTo({top:0, left:0, behavior:'instant'});
+    if (anchor && id === 'about') requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({behavior:'instant', block:'start'}));
+    document.title = (id === 'cv' ? '이유찬 | 이력서' : id === 'about' ? '이유찬 | 프로젝트와 활동' : '이유찬 | Counseling × Digital Mental Health');
     observeReveals();
     syncField(id === 'home');
     if (id === 'home') queueScrollPreview();
