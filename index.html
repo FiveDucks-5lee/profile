@@ -14,6 +14,7 @@
 <style>
   /* ── 토큰: 새벽종이 / 침엽먹 / 이끼회 / 실선 / 맥박 ── */
   :root {
+    color-scheme: light;
     --paper: #f2f4f0;
     --surface: #fbfcfa;
     --ink: #22302b;
@@ -45,7 +46,8 @@
     --meadowOp: 0;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root {
+      color-scheme: dark;
       --paper: #0b1018;
       --surface: #111825;
       --ink: #e7ecf3;
@@ -702,9 +704,7 @@
 }
 </style></head>
 <body>
-<div class="chrome no-print">
-<button aria-label="테마 전환" id="themeBtn">DARK</button>
-</div>
+
 <!-- ════════ 랜딩 ════════ -->
 <main class="view active" id="home">
 <div class="home-wrap">
@@ -1100,25 +1100,6 @@
   }
   window.addEventListener('hashchange', route);
 
-  // ── 테마 토글 ──
-  const themeBtn = document.getElementById('themeBtn');
-  function applyTheme(theme) {
-    const current = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', current);
-    document.documentElement.style.colorScheme = current;
-    themeBtn.textContent = current === 'dark' ? '어두운 화면' : '밝은 화면';
-    themeBtn.setAttribute('aria-label', current === 'dark' ? '현재 어두운 화면, 밝은 화면으로 전환' : '현재 밝은 화면, 어두운 화면으로 전환');
-    themeBtn.setAttribute('aria-pressed', String(current === 'dark'));
-  }
-  let saved;
-  try { saved = localStorage.getItem('theme'); } catch (_) {}
-  applyTheme(saved === 'dark' || saved === 'light' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try { localStorage.setItem('theme', next); } catch (_) {}
-  });
-
   // ── 스크롤 리빌 ──
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -1143,4 +1124,5 @@
 </script>
 </body>
 </html>
+
 
