@@ -428,7 +428,7 @@
 
   /* Academic CV */
   #cv .academic-document {
-    max-width: 760px;
+    max-width: 820px;
     margin: 0 auto;
     background: var(--surface, #fff);
     color: var(--ink);
@@ -436,7 +436,7 @@
     line-height: 1.55;
     word-break: keep-all;
   }
-  .academic-header { margin-bottom: 24px; }
+  .academic-header { margin-bottom: 36px; }
   .academic-header h1 { font: 700 32px/1.25 var(--serif); margin: 0 0 6px; }
   .academic-header h1 span {
     font: 400 15px/1.5 var(--serif);
@@ -474,6 +474,22 @@
     .academic-header h1 { font-size: 26px; }
     .academic-document section + section { margin-top: 19px; }
   }
+
+  @media screen {
+    #cv .academic-document { line-height: 1.7; }
+    .academic-document section + section { margin-top: 34px; }
+    .academic-document h2 { margin-bottom: 12px; padding-bottom: 6px; }
+    .academic-document .academic-item + .academic-item { margin-top: 20px; }
+    .academic-document section > .academic-row + .academic-row { margin-top: 10px; }
+    .academic-document .academic-item > p { max-width: 65ch; }
+    .academic-document .academic-item > p:not(.academic-role) { margin-top: 3px; }
+  }
+  @media screen and (max-width: 620px) {
+    #cv .academic-document { padding: 24px 20px 32px; }
+    .academic-header { margin-bottom: 28px; }
+    .academic-document section + section { margin-top: 29px; }
+    .academic-document .academic-item + .academic-item { margin-top: 18px; }
+  }
   @media print {
     @page { size: A4; margin: 15mm 17mm; }
     #cv .academic-document {
@@ -500,6 +516,27 @@
     }
     .academic-document .academic-item + .academic-item { margin-top: 4pt; }
     .academic-item, .academic-row { break-inside: avoid; }
+  }
+
+  @media screen and (min-width: 621px), print {
+    .academic-document { --date-column: 116px; }
+    .academic-item:has(> .academic-row .academic-date),
+    .academic-document section > .academic-row:has(.academic-date) {
+      display: grid;
+      grid-template-columns: var(--date-column) minmax(0, 1fr);
+      column-gap: 12px;
+    }
+    .academic-item:has(> .academic-row .academic-date) > .academic-row { display: contents; }
+    .academic-item:has(> .academic-row .academic-date) > p,
+    .academic-row:has(.academic-date) > :first-child { grid-column: 2; }
+    .academic-row .academic-date {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: baseline;
+    }
+  }
+  @media print {
+    .academic-document { --date-column: 27mm; }
   }
 </style>
 </head>
