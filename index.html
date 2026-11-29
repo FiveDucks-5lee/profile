@@ -412,6 +412,19 @@
   @media (max-width: 620px) {
     .story-feature { grid-template-columns: 1fr; gap: 14px; }
   }
+
+  #cv .cv-section { margin-top: 32px; }
+  #cv .cv-section .entry + .entry { margin-top: 13px; }
+  #cv .cv-brief, #cv .cv-focus {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  @media print {
+    #cv .cv-section { margin-top: 16px; }
+    #cv .cv-section .entry + .entry { margin-top: 8px; }
+    #cv .cv-brief, #cv .cv-focus { font-size: 10pt; }
+  }
 </style>
 </head>
 <body>
@@ -493,23 +506,18 @@
 <h3>단국대학교 상담학과</h3>
 <span class="period">2024.03 – PRESENT</span>
 </div>
-<ul>
-<li>주전공: 상담학 (Counseling)</li>
-<li>복수전공: 바이오헬스 인공지능 (Biohealth AI)</li>
-<li>부전공: 심리치료학 (Psychology and Psychotherapy)</li>
-<li>마이크로디그리: 미래사회상담혁신인재 (Future Society Counseling Innovator)</li>
+<ul><li>바이오헬스 인공지능 복수전공, 심리치료학 부전공</li><li>마이크로디그리 미래사회상담혁신인재</li>
+
+
+
+
 <li>GPA: 4.21 / 4.5 · 2029.08 졸업 예정 <a class="more no-print" href="#courses">[이수과목 보기]</a></li>
 </ul>
 </div>
 </section>
 <section class="cv-section reveal">
 <h2>Research Interests</h2>
-<ul>
-<li>치료적 관계와 상담성과 측정</li>
-<li>디지털 정신건강 개입 및 디지털 치료제(DTx) 효과성 평가</li>
-<li>디지털 표현형·정신생리학적 측정의 정신건강 연구 적용</li>
-<li>청소년·청년 피어서포트 모델</li>
-</ul>
+<p class="cv-focus">치료적 관계와 상담 성과 측정, 청소년과 청년의 또래지원<br/>디지털 정신건강 개입의 효과 평가, 디지털 표현형과 정신생리학적 측정</p>
 </section>
 <section class="cv-section reveal">
 <h2>Research Experience</h2>
@@ -518,23 +526,15 @@
 <h3>반복적 음주 권유 대처 연습 시뮬레이션</h3><span class="role">제1저자</span>
 <span class="aside"><span class="period">2026.10 – 2026.11</span><a class="more no-print" href="#project/rehearsal">[상세 보기]</a></span>
 </div>
-<ul>
-<li>거절 이후에도 반복되는 음주 권유를 연습하는 LLM 대화형 시뮬레이션 설계 및 구현</li>
-<li>난이도 3단계의 재권유 규칙 구성, 대화 돌아보기 및 재연습 기능 구현</li>
-<li>바이오헬스논문연구 수업에서 지도교수와 학술대회 논문 원고 및 포스터 작성</li>
-</ul>
-</div>
+
+<p class="cv-brief">거절 뒤에 이어지는 권유를 연습하는 LLM 시뮬레이션 설계 및 구현. 재권유 조건과 다시 연습하기 기능 구성.</p></div>
 <div class="entry">
 <div class="entry-head">
 <h3>성별소수자 청년의 성별 경험과 스트레스 및 회복력 연구</h3><span class="role">제1저자</span>
 <span class="aside"><span class="period">2026.09 – PRESENT</span><a class="more no-print" href="#project/research">[상세 보기]</a></span>
 </div>
-<ul>
-<li>COSS We-Meet 예술과 인지과학 수업의 IRB 승인 설문연구</li>
-<li>검토자 3인의 검토와 파일럿 응답(23건 중 19건 분석)을 반영한 문항 표현 및 선택지 수정</li>
-<li>참여자 안내 웹페이지 제작, 커뮤니티 모집 및 본설문 전환</li>
-</ul>
-</div>
+
+<p class="cv-brief">IRB 승인 설문연구. 문항 구성, 파일럿 응답 19건 분석 및 문항 수정, 본설문 모집.</p></div>
 </section>
 <section class="cv-section reveal">
 <h2>Publications &amp; Presentations</h2>
@@ -555,35 +555,22 @@
 <h3>NEMO (고민메이트·마인드링커)</h3><span class="role">연구팀장</span>
 <span class="aside"><span class="period">2025.12 – PRESENT</span><a class="more no-print" href="#project/nemo">[상세 보기]</a></span>
 </div>
-<ul>
-<li>또래상담자의 역할 범위와 위기 대응 기준 검토, 온·오프라인 또래상담 제공</li>
-<li>C-NIP 척도 기반 내담자–상담자 매칭 기능 개발 참여</li>
-<li>첫 마음지기(또래상담자) 세미나의 교류 세션 설계 및 진행, 질의응답 담당</li>
-</ul>
-</div>
+
+<p class="cv-brief">또래상담자 역할과 위기 대응 기준 검토, 세미나 진행, C-NIP 척도 기반 상담자 매칭 기능 개발 참여.</p></div>
 <div class="entry">
 <div class="entry-head">
 <h3>국립정신건강센터 영마인드링크 3기</h3><span class="role">단국대학교 죽전캠퍼스 21팀 팀장</span>
 <span class="aside"><span class="period">2026.05 – 2026.11</span><a class="more no-print" href="#project/youngmind">[상세 보기]</a></span>
 </div>
-<ul>
-<li>5인 팀 운영, 양 캠퍼스 학생 마음건강 실태조사 총괄 및 보고서 공개 (유효 응답 167건)</li>
-<li>교내외 도움 정보를 안내하는 AI 챗봇, 마음점검 콘텐츠 7종과 홈페이지 개발 및 운영</li>
-<li>또래 모임 5회 운영, 6개 팀이 모집 경험을 나누는 운영팀 교류회 주최</li>
-<li>학교와 공간·비품 지원 협의, 양 캠퍼스 공동 캠페인 부스 2회 운영 및 인수인계 기록 정리</li>
-</ul>
-</div>
+
+<p class="cv-brief">학생 마음건강 실태조사 총괄 및 보고서 공개, 기관 안내 챗봇 제작과 또래 모임 운영.</p></div>
 <div class="entry">
 <div class="entry-head">
 <h3>국립정신건강센터 영마인드링크 1기</h3><span class="role">세렌디피티 서포터즈 팀장</span>
 <span class="aside"><span class="period">2024.05 – 2024.09</span><a class="more no-print" href="#project/serendipity">[상세 보기]</a></span>
 </div>
-<ul>
-<li>청년 대상 집단 프로그램 대면·온라인 3회기(총 6시간) 기획 및 운영</li>
-<li>회복탄력성(KRQ-53) 사전–사후 평균 172점 → 187.3점, 프로그램 만족도 4.7 / 5</li>
-<li>수원 시민 47명 대상 정신건강 자가진단 및 프로그램 홍보 아웃리치</li>
-</ul>
-</div>
+
+<p class="cv-brief">청년 대상 집단 프로그램과 지역 주민 정신건강 인식개선 활동 기획 및 운영.</p></div>
 </section>
 <section class="cv-section reveal">
 <h2>Teaching Experience</h2>
@@ -592,42 +579,24 @@
 <h3>경기도 공유학교 프로그램</h3><span class="role">보조강사</span>
 <span class="aside"><span class="period">2025.07 – 2025.10</span><a class="more no-print" href="#project/teaching">[상세 보기]</a></span>
 </div>
-<ul>
-<li>중학생 대상 4회기 정서회복 프로그램 운영, 1–3회기 보조 진행</li>
-<li>마지막 대처양식 회기(160분) 기획 및 주진행, 수업안·PPT 46장·재료 예산안 제작</li>
-</ul>
-</div>
+
+<p class="cv-brief">중학생 정서회복 프로그램 보조강사, 마지막 160분 수업 기획 및 진행.</p></div>
 <div class="entry">
 <div class="entry-head">
 <h3>자치교육 사회적협동조합 길잡이</h3><span class="role">사회혁신국 조합원</span>
 <span class="aside"><span class="period">2026.05 – PRESENT</span><a class="more no-print" href="#project/giljabi">[상세 보기]</a></span>
 </div>
-<ul>
-<li>진로멘토링 멘토 교육안 제작 (역할 범위, 위기상황 보고와 연계, 멘토링 실천)</li>
-<li>2026 청소년 정책예산학교 운영 지원, 청솔의 집 공동체 이해 교육 출강</li>
-</ul>
-</div>
+
+<p class="cv-brief">진로멘토 교육안 제작, 청소년 정책예산학교 운영 지원 및 청솔의 집 출강.</p></div>
 <div class="entry">
 <div class="entry-head">
 <h3>은평구 청소년진로직업체험지원센터</h3><span class="role">상담학 전공멘토</span>
 <span class="aside"><span class="period">2024.05 – 2024.11</span><a class="more no-print" href="#project/career-mentoring">[상세 보기]</a></span>
 </div>
-<ul>
-<li>은평중학교·신도중학교·동명여자고등학교 등 중·고등학생 대상 상담학 전공강연</li>
-<li>전공박람회 부스 운영 및 진로 상담, 공식 활동 종료 후 2025년 추가 요청으로 2회 참여</li>
-</ul>
-</div>
+
+<p class="cv-brief">중고생 대상 상담학 전공강연과 진로 상담. 공식 활동 종료 후 2025년 추가 출강.</p></div>
 </section>
-<section class="cv-section reveal">
-<h2>Relevant Coursework</h2>
-<dl class="kv">
-<dt>상담 및 임상</dt><dd>상담이론과실제 · 상담면접 · 집단상담 · 상담윤리 · 진로상담 · 학습과동기상담 · 성격의이해 · 상담실습및사례연구1* · 심리검사*</dd>
-<dt>통계·연구방법론</dt><dd>바이오헬스 통계적 데이터분석 · 의료/보건의료 빅데이터분석 · 생체신호 기계학습 실습 · 바이오헬스논문연구(디바이스)*</dd>
-<dt>디지털멘탈헬스케어</dt><dd>소프트웨어형 디지털치료제 · 헬스케어 플랫폼 운영체제 · AI헬스케어효과평가*</dd>
-<dt>신경생리</dt><dd>뇌과학과상담 · 불안의신경과학 · 생체신호 라이브러리 · 예술과인지과학* · 신경미학개론*</dd>
-</dl>
-<p class="course-note">* 2026-2 수강 중 <a class="more no-print" href="#courses">[전체 이수과목 보기]</a></p>
-</section>
+
 <section class="cv-section reveal">
 <h2>Projects</h2>
 <div class="entry">
@@ -635,22 +604,15 @@
 <h3>COSS DTx — 도담실 임산부 금연 지원 서비스</h3><span class="role">팀장</span>
 <span class="aside"><span class="period">2026.05 – 06</span><a class="more no-print" href="#project/dodamsil">[상세 보기]</a></span>
 </div>
-<ul>
-<li>임산부 금연 디지털 치료제 웹 프로토타입 기획 및 구현 총괄</li>
-<li>동기강화상담(MI)·인지행동치료(CBT) 기반 개입 흐름 설계</li>
-<li>팀원 피드백 15개 항목 반영: 메인 화면 단순화, 비난 없는 재흡연 메시지, 큰 글자와 버튼 적용</li>
-</ul>
-</div>
+
+<p class="cv-brief">동기강화상담과 인지행동치료를 참고해 임산부 금연 지원 웹 시제품 설계 및 구현.</p></div>
 <div class="entry">
 <div class="entry-head">
 <h3>말하기 반응 기록실</h3><span class="role">심리검사 수업 팀 프로젝트 · 웹 제작</span>
 <span class="aside"><span class="period">2026.11 – PRESENT</span><a class="more no-print" href="#project/speaking">[상세 보기]</a></span>
 </div>
-<ul>
-<li>평가·비평가 상황 각 3과제의 음성과 설문 수집 기능 구현</li>
-<li>발화 시작 시간과 침묵 비율 비교 화면 제작, 수업 내 측정 방식과 해석 검토 중</li>
-</ul>
-</div>
+
+<p class="cv-brief">평가 상황에 따른 발화 시작 시간과 침묵 비율을 기록하고 비교하는 웹 시제품 제작.</p></div>
 </section>
 <section class="cv-section reveal">
 <h2>Honors &amp; Awards</h2>
@@ -667,49 +629,37 @@
 </section>
 <section class="cv-section reveal">
 <h2>Skills</h2>
-<dl class="kv">
-<dt>문서·데이터</dt><dd>Excel · Google Sheets · PowerPoint · Notion</dd>
-<dt>AI 코딩 도구</dt><dd>대화형 시뮬레이션, 설문·음성 수집 웹 시제품 설계 및 구현</dd>
-</dl>
-</section>
+
+<p class="cv-focus">Excel, Google Sheets, PowerPoint, Notion, AI 코딩 도구</p></section>
 <section class="cv-section reveal">
 <h2>Extracurricular Activities</h2>
 <div class="entry">
 <div class="entry-head"><h3>한국대학생심리학회</h3><span class="role">스터디 운영자</span><span class="aside"><span class="period">2025.12 – PRESENT</span><a class="more no-print" href="#project/study">[상세 보기]</a></span></div>
-<ul>
-<li>대상관계이론(10기)·상담의 기술(10.5기) 스터디 개설 및 운영, 상담실습 진행</li>
-<li>건강심리학 스터디 참여, 9.5기 총발표회 포스터 발표</li>
-</ul>
-</div>
+
+<p class="cv-brief">대상관계이론과 상담 기술 스터디 운영, 상담실습 진행과 건강심리학 포스터 발표.</p></div>
 <div class="entry">
 <div class="entry-head"><h3>우리상담연구회</h3><span class="role">부원</span><span class="period">2025.03 – PRESENT</span></div>
-<ul><li>상담·심리학 논문 발제 및 토론</li></ul>
-</div>
+
+<p class="cv-brief">상담 및 심리학 논문 발제와 토론.</p></div>
 <div class="entry">
 <div class="entry-head"><h3>서현유스센터 상담심리지원단</h3><span class="role">정서멘토</span><span class="aside"><span class="period">2025.03 – 2025.12</span><a class="more no-print" href="#project/mentoring">[상세 보기]</a></span></div>
-<ul>
-<li>양영디지털고 Wee클래스에서 주 1회 1:1 정서멘토링</li>
-<li>센터 행사 부스 기획 및 운영, 청소년 축제 부스 기획 참여</li>
-</ul>
-</div>
+
+<p class="cv-brief">고등학교 Wee클래스 일대일 정서멘토링과 회기별 기록.</p></div>
 <div class="entry">
 <div class="entry-head"><h3>상담기획학술동아리 PCP</h3><span class="role">연구팀원</span><span class="aside"><span class="period">2024.02 – 2024.11</span><a class="more no-print" href="#project/pcp">[상세 보기]</a></span></div>
-<ul>
-<li>집단상담 프로그램 개발 문헌 탐색 및 요약</li>
-<li>지도자 감독 하 PITR 기반 평가 보조, 추가질문 제안 및 행동관찰 기록</li>
-</ul>
-</div>
+
+<p class="cv-brief">집단상담 관련 문헌 검토와 지도자 감독 아래 참여자 평가 보조.</p></div>
 <div class="entry">
 <div class="entry-head"><h3>경기도 장애인재활협회 성장멘토링</h3><span class="role">멘토</span><span class="aside"><span class="period">2024.08 – 2024.11</span><a class="more no-print" href="#project/mentoring">[상세 보기]</a></span></div>
-<ul><li>장애가정 아동 가정방문 멘토링 월 4회 및 여름방학 합숙 캠프 인솔</li></ul>
-</div>
+
+<p class="cv-brief">장애가정 아동 방문 멘토링 및 합숙 캠프 인솔.</p></div>
 <div class="entry">
 <div class="entry-head"><h3>멘탈헬스코리아</h3><span class="role">피어스페셜리스트 양성과정 수료</span><span class="period">2022.05</span></div>
 </div>
 <div class="entry">
 <div class="entry-head"><h3>솔리언 또래상담</h3><span class="role">또래상담부 부장</span><span class="period">2021.05 – 2023.12</span></div>
-<ul><li>또래상담자 교육, 애플데이 및 교내 아웃리치 활동 기획·운영</li></ul>
-</div>
+
+<p class="cv-brief">또래상담자 교육과 교내 캠페인 기획 및 운영.</p></div>
 </section>
 </article>
 <p class="site-foot no-print">© 2026 YUCHAN LEE</p>
@@ -732,7 +682,7 @@
 <div>
 <p class="story-feature-label">영마인드링크 3기 / 단국대 죽전팀 팀장</p>
 <h2 id="story-feature-title">상담을 받으려면 어디에 연락해야 할까</h2>
-<p>학생 167명의 응답을 분석해 보니, 교내 상담 신청 절차를 안다는 응답은 21.6%였습니다. 그래서 어디에 연락하고 어떻게 신청하는지 안내하는 챗봇과 홈페이지를 만들었습니다.</p>
+<p>학생들에게 교내 상담을 이용할 때 무엇이 어려운지 물었습니다. 조사 결과를 바탕으로 어디에 연락하고 어떻게 신청하는지 알려주는 챗봇과 홈페이지를 만들었습니다.</p>
 <div class="story-links">
 <a class="more" href="https://youngmind-tests.vercel.app/" rel="noopener noreferrer" target="_blank">[홈페이지 보기]</a>
 <a class="more" href="#project/youngmind">[조사와 운영 과정]</a>
@@ -767,42 +717,33 @@
 <section class="about-section reveal">
 <header><h2>주요 활동</h2></header>
 <div class="timeline">
-
-
-
-
-
-
-
-
-
 <div class="tl-item">
 <div class="tl-head"><h3>국립정신건강센터 영마인드링크 3기</h3><span class="meta">단국대학교 죽전캠퍼스 21팀 팀장</span><span class="aside"><span class="period">2026</span><a class="more" href="#project/youngmind">[상세 보기]</a></span></div>
-<p>양 캠퍼스 마음건강 실태조사 총괄, 또래 모임 5회와 공동 캠페인 부스 2회 운영</p>
+<p>학생 마음건강 실태조사를 맡고, 도움을 찾는 홈페이지와 또래 모임을 만들었습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>경기도 공유학교 프로그램(단국대)</h3><span class="meta">보조강사</span><span class="aside"><span class="period">2025</span><a class="more" href="#project/teaching">[상세 보기]</a></span></div>
-<p>중학생 정서회복 수업 160분 기획 및 진행, 수업안과 활동 자료 제작</p>
+<p>중학생이 감정과 스트레스 대처 방식을 살펴보는 수업을 기획하고 진행했습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>자치교육 사회적협동조합 길잡이</h3><span class="meta">사회혁신국 조합원</span><span class="aside"><span class="period">2026 –</span><a class="more" href="#project/giljabi">[상세 보기]</a></span></div>
-<p>진로멘토 교육안 제작, 청소년 정책예산학교 운영 지원, 청솔의 집 출강</p>
+<p>청소년을 만날 진로멘토의 교육안을 만들고, 정책예산학교 운영을 도왔습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>NEMO — 고민메이트 · 마인드링커</h3><span class="meta">연구팀장</span><span class="aside"><span class="period">2025 –</span><a class="more" href="#project/nemo">[상세 보기]</a></span></div>
-<p>또래상담자 역할과 위기 대응 기준 검토, 상담 선호 기반 매칭 기능 개발 참여</p>
+<p>또래상담자가 맡을 역할을 정리하고, 상담 선호를 반영한 매칭 기능을 만드는 데 참여했습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>반복적 음주 권유 대처 연습 시뮬레이션</h3><span class="meta">제1저자</span><span class="aside"><span class="period">2026</span><a class="more" href="#project/rehearsal">[상세 보기]</a></span></div>
-<p>대화형 웹 시제품 설계 및 구현, 학술대회 논문집 제1저자 게재와 포스터 발표</p>
+<p>거절 뒤에도 이어지는 음주 권유를 연습하는 웹 도구를 만들고 학술대회에서 발표했습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>COSS DTx 프로젝트 — 도담실</h3><span class="meta">팀장</span><span class="aside"><span class="period">2026</span><a class="more" href="#project/dodamsil">[상세 보기]</a></span></div>
-<p>임산부 금연을 돕는 웹 시제품 기획과 구현</p>
+<p>임산부의 금연을 돕는 웹 시제품을 기획하고 만들었습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>한국대학생심리학회</h3><span class="meta">스터디장</span><span class="aside"><span class="period">2025 –</span><a class="more" href="#project/study">[상세 보기]</a></span></div>
-<p>대상관계이론과 상담 기술 스터디 개설 및 운영, 건강심리학 포스터 발표</p>
+<p>상담 이론과 기술을 공부하는 스터디를 열고 상담실습을 진행했습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>정서멘토링</h3><span class="meta">서현유스센터 · 경기도 장애인재활협회</span><span class="aside"><span class="period">2024 – 2025</span><a class="more" href="#project/mentoring">[상세 보기]</a></span></div>
-<p>고교 Wee클래스 정서멘토링과 장애가정 아동 가정방문 멘토링</p>
+<p>고등학생을 학교에서, 아동을 가정에서 만나 멘토링을 했습니다.</p>
 </div><div class="tl-item">
 <div class="tl-head"><h3>국립정신건강센터 영마인드링크 1기</h3><span class="meta">서포터즈 팀장</span><span class="aside"><span class="period">2024</span><a class="more" href="#project/serendipity">[상세 보기]</a></span></div>
-<p>청년 대상 집단 프로그램 3회기 기획 및 운영</p>
+<p>청년이 일상의 어려움을 나누고 서로 지지하는 집단 프로그램을 운영했습니다.</p>
 </div></div>
 </section>
 <section class="about-section reveal">
