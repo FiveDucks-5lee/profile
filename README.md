@@ -3,7 +3,7 @@ approval: 미확인
 full_reviewed: false
 last_requested_by: 이유찬
 last_modified_by: Claude
-last_modified_at: '2026-11-29T12:30:00+09:00'
+last_modified_at: '2026-11-29T21:10:00+09:00'
 ---
 
 # 이유찬 프로필
@@ -14,7 +14,7 @@ last_modified_at: '2026-11-29T12:30:00+09:00'
 - [대외활동 버전](https://fiveducks-5lee.github.io/profile/#about)
 - [관련 이수 과목](https://fiveducks-5lee.github.io/profile/#courses)
 
-`index.html`과 `assets/`로 구성된 정적 사이트입니다. 화면 구성과 문체는 2026년 7월판(CV 버전, 대외활동 버전)을 따르고, 2026년 11월 이력을 반영했습니다. 각 활동의 기간 아래 [상세 보기]로 활동별 상세 화면에 들어갑니다. 관련 이수 과목은 누적 평점 옆 [이수과목 보기]에서 확인합니다.
+`index.html`과 `assets/`로 구성된 정적 사이트입니다. Story는 분야별 활동을 펼친 목록으로 보여 주고, CV는 날짜를 왼쪽 열에 둔 학술 이력서 형식입니다. 각 활동의 기간 아래 [상세 보기]로 활동별 상세 화면에 들어갑니다. 관련 이수 과목은 누적 평점 옆 [이수과목 보기]에서 확인합니다.
 
 상세 화면에는 역할과 진행 과정, 결과 및 실제 자료를 담았습니다. 교육 현장 사진에는 본인 외 얼굴과 이름표가 가려진 기존 자료를 사용했습니다. 성적증명서 원본과 개인별 참여 기록은 포함하지 않습니다.
 
