@@ -538,6 +538,37 @@
   @media print {
     .academic-document { --date-column: 27mm; }
   }
+
+  /* Reading hierarchy */
+  .reading h2 { font-size: 24px; margin-bottom: 10px; }
+  .reading > p:not(.eyebrow) { max-width: 30em; line-height: 1.65; }
+  #about .intro { max-width: 42em; line-height: 1.8; }
+  .work h3, .tl-head h3 { font-size: 18px; line-height: 1.5; }
+  .work p { line-height: 1.75; max-width: 34em; }
+  .tl-item > p { max-width: 46em; line-height: 1.7; }
+  .tl-head .meta { font-size: 13px; font-weight: 400; }
+  .case-intro { max-width: 42em; font-size: 17px; line-height: 1.75; }
+  .case-section > p { max-width: 42em; line-height: 1.85; }
+  .case-section > p + p { margin-top: 14px; }
+  .case-section h2 { font-size: 23px; line-height: 1.4; margin-bottom: 16px; }
+  .case-meta dt { font-size: 12px; }
+  .case-meta dd { font-weight: 600; }
+  #cv .academic-document h3 { font-size: 16px; line-height: 1.5; }
+  #cv .academic-document .academic-role { margin: 4px 0 6px; font-size: 13px; }
+  #cv .academic-role strong { color: var(--ink); }
+  #cv .academic-document h2 { font-size: 20px; }
+  #cv .academic-date { font-size: 12px; }
+  @media (max-width: 620px) {
+    #cv .academic-row { display: block; }
+    #cv .academic-date { display: block; margin-top: 4px; }
+    .case-section h2 { font-size: 21px; }
+    .case-intro { font-size: 16px; }
+  }
+  @media print {
+    #cv .academic-document h2 { font-size: 12pt; }
+    #cv .academic-document h3 { font-size: 10pt; }
+    #cv .academic-document .academic-role, #cv .academic-date { font-size: 9pt; }
+  }
 </style>
 </head>
 <body>
@@ -574,14 +605,14 @@
 <div class="readings">
 <a class="reading story" href="#about">
 <p class="eyebrow">STORY</p>
-<h2>대외활동 버전</h2>
-<p>어떤 활동을 어떤 마음으로 해왔는지, 사람과 활동 중심의 소개. 대외활동·네트워킹용.</p>
+<h2>활동 소개</h2>
+<p>청소년을 만나고, 또래 모임과 도움을 찾는 도구를 만든 경험입니다.</p>
 <span class="go">[Story 보기]</span>
 </a>
 <a class="reading record" href="#cv">
 <p class="eyebrow">CV</p>
 <h2>학술 이력서</h2>
-<p>학력·연구·경력을 정식 이력 형식으로 정리한 기록. 학술·연구·지원용, PDF 저장 지원.</p>
+<p>학력, 연구와 발표, 교육 및 상담 경험을 정리했습니다.</p>
 <span class="go">[CV 보기]</span>
 </a>
 </div>
@@ -590,140 +621,132 @@
 </main>
 <!-- ════════ CV ════════ -->
 <div class="view" id="cv">
-  <nav class="backbar no-print" aria-label="CV 메뉴">
-    <a class="btn" href="#home">[HOME]</a>
-    <a class="btn" href="#about">[Story]</a>
-    <span class="spacer"></span>
-    <button type="button" onclick="window.print()">PDF로 저장</button>
-  </nav>
-  <div class="container">
-    <article class="sheet academic-document" aria-label="이유찬 학술 이력서">
-      <header class="academic-header">
-        <h1>이유찬 <span lang="en">Yuchan Lee</span></h1>
-        <a href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a>
-      </header>
-
-      <section aria-labelledby="academic-education">
-        <h2 id="academic-education" lang="en">Education</h2>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>단국대학교 상담학과</h3>
-            <span class="academic-date">2024.03 ~ 현재</span>
-          </div>
-          <p>바이오헬스 인공지능 복수전공, 심리치료학 부전공</p>
-          <p>2029년 8월 졸업 예정 / 누적 평점 4.21 / 4.5 <a class="academic-link no-print" href="#courses">[이수과목 보기]</a></p>
-        </div>
-      </section>
-
-      <section aria-labelledby="academic-interests">
-        <h2 id="academic-interests" lang="en">Research Interests</h2>
-        <p>치료적 관계와 상담 성과 측정, 디지털 정신건강 개입의 효과 평가</p>
-      </section>
-
-      <section aria-labelledby="academic-research">
-        <h2 id="academic-research" lang="en">Research Experience</h2>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>성별소수자 청년의 성별 경험과 스트레스 및 회복력 연구</h3>
-            <span class="academic-date">2026.09 ~ 현재</span>
-          </div>
-          <p class="academic-role">제1저자 / 바이오헬스 혁신융합대학 We-Meet</p>
-          <p>IRB 승인 설문연구에서 문항을 구성하고, 파일럿 응답 19건을 분석해 문항을 수정함. 본설문 참여자 모집을 진행 중.</p>
-        </div>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>반복적 음주 권유 대처 연습 시뮬레이션</h3>
-            <span class="academic-date">2026.10 ~ 2026.11</span>
-          </div>
-          <p class="academic-role">제1저자 / 바이오헬스논문연구</p>
-          <p>문헌을 바탕으로 반복 권유 상황의 사용자 여정과 상대 반응 조건을 설계하고, LLM 대화형 시뮬레이션을 웹으로 구현함.</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="academic-publications">
-        <h2 id="academic-publications" lang="en">Publications &amp; Presentations</h2>
-        <div class="academic-item academic-publication">
-          <p><strong>이유찬</strong>, 황윤자 (2026). 반복적 음주 권유 상황에서의 대처 연습을 위한 LLM 기반 대화형 시뮬레이션 설계. <cite>2026 한국디지털콘텐츠학회 추계종합학술대회 및 대학생논문경진대회 발표 논문집</cite>, 515~517쪽.</p>
-          <p class="academic-role">제1저자 및 포스터 발표 <a class="academic-link no-print" href="#project/rehearsal">[연구 상세 보기]</a></p>
-        </div>
-      </section>
-
-      <section aria-labelledby="academic-honors">
-        <h2 id="academic-honors" lang="en">Honors &amp; Awards</h2>
-        <div class="academic-row">
-          <p><strong>DKU아너스 프로그램 선발</strong>, 단국대학교</p>
-          <span class="academic-date">2025 ~ 현재</span>
-        </div>
-        <div class="academic-row">
-          <p><strong>Best Practice 공모전 우수상</strong>, 단국대학교 교육혁신원</p>
-          <span class="academic-date">2025.08</span>
-        </div>
-        <div class="academic-row">
-          <p><strong>학교폭력 예방 또래상담 우수사례 공모전 최우수상</strong>, 충청북도교육감</p>
-          <span class="academic-date">2022.12</span>
-        </div>
-      </section>
-
-      <section aria-labelledby="academic-teaching">
-        <h2 id="academic-teaching" lang="en">Teaching &amp; Counseling Experience</h2>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>NEMO 고민메이트와 마인드링커 / 연구팀장</h3>
-            <span class="academic-date">2025.12 ~ 현재</span>
-          </div>
-          <p>또래상담자의 역할과 위기 대응 기준 검토, 상담 선호를 반영하는 매칭 기능 개발 참여.</p>
-        </div>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>국립정신건강센터 영마인드링크 3기 / 단국대 죽전팀 팀장</h3>
-            <span class="academic-date">2026.05 ~ 2026.11</span>
-          </div>
-          <p>학생 마음건강 실태조사와 보고서 작성 총괄, 또래 모임 운영.</p>
-        </div>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>경기공유학교 마음 성장 프로그램 / 보조강사</h3>
-            <span class="academic-date">2025.07 ~ 2025.10</span>
-          </div>
-          <p>중학생 정서회복 프로그램의 마지막 회기 수업안 작성 및 직접 진행.</p>
-        </div>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>서현유스센터 상담심리지원단 / 정서멘토</h3>
-            <span class="academic-date">2025.03 ~ 2025.12</span>
-          </div>
-          <p>고등학교 Wee클래스 일대일 정서멘토링과 회기별 기록.</p>
-        </div>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>은평구 청소년진로직업체험지원센터 / 전공멘토</h3>
-            <span class="academic-date">2024.05 ~ 2024.11</span>
-          </div>
-          <p>중고생 대상 상담학 전공강연. 공식 활동 종료 후 2025년 두 차례 추가 출강.</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="academic-activities">
-        <h2 id="academic-activities" lang="en">Academic Activities</h2>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>한국대학생심리학회 / 스터디 운영</h3>
-            <span class="academic-date">2025.12 ~ 현재</span>
-          </div>
-          <p>대상관계이론과 상담 기술 스터디 개설 및 운영, 상담실습 진행.</p>
-        </div>
-        <div class="academic-item">
-          <div class="academic-row">
-            <h3>상담기획학술동아리 PCP / 연구팀원</h3>
-            <span class="academic-date">2024.02 ~ 2024.11</span>
-          </div>
-          <p>집단상담 프로그램 관련 문헌 검토 및 지도자 감독 아래 참여자 평가 보조.</p>
-        </div>
-      </section>
-    </article>
-  </div>
+<nav aria-label="CV 메뉴" class="backbar no-print">
+<a class="btn" href="#home">[HOME]</a>
+<a class="btn" href="#about">[Story]</a>
+<span class="spacer"></span>
+<button onclick="window.print()" type="button">PDF로 저장</button>
+</nav>
+<div class="container">
+<article aria-label="이유찬 학술 이력서" class="sheet academic-document">
+<header class="academic-header">
+<h1>이유찬 <span lang="en">Yuchan Lee</span></h1>
+<a href="mailto:5lee5lee05lee@gmail.com">5lee5lee05lee@gmail.com</a>
+</header>
+<section aria-labelledby="academic-education">
+<h2 id="academic-education" lang="en">Education</h2>
+<div class="academic-item">
+<div class="academic-row">
+<h3>단국대학교 상담학과</h3>
+<span class="academic-date">2024.03 ~ 현재</span>
 </div>
-<!-- ════════ 대외활동 ════════ -->
+<p>바이오헬스 인공지능 복수전공, 심리치료학 부전공</p>
+<p>2029년 8월 졸업 예정 / 누적 평점 4.21 / 4.5 <a class="academic-link no-print" href="#courses">[이수과목 보기]</a></p>
+</div>
+</section>
+<section aria-labelledby="academic-interests">
+<h2 id="academic-interests" lang="en">Research Interests</h2>
+<p>치료적 관계와 상담 성과 측정, 디지털 정신건강 개입의 효과 평가</p>
+</section>
+<section aria-labelledby="academic-research">
+<h2 id="academic-research" lang="en">Research Experience</h2>
+<div class="academic-item">
+<div class="academic-row">
+<h3>성별소수자 청년의 성별 경험과 스트레스 및 회복력 연구</h3>
+<span class="academic-date">2026.09 ~ 현재</span>
+</div>
+<p class="academic-role"><strong>제1저자</strong> / 바이오헬스 혁신융합대학 We-Meet</p>
+<p>설문 문항 구성과 파일럿 응답 19건 분석. IRB 승인 후 본설문 참여자 모집 중.</p>
+</div>
+<div class="academic-item">
+<div class="academic-row">
+<h3>반복적 음주 권유 대처 연습 시뮬레이션</h3>
+<span class="academic-date">2026.10 ~ 2026.11</span>
+</div>
+<p class="academic-role"><strong>제1저자</strong> / 바이오헬스논문연구</p>
+<p>문헌을 바탕으로 반복 권유 상황과 상대의 반응을 설계하고, LLM 대화형 웹 시뮬레이션 구현.</p>
+</div>
+</section>
+<section aria-labelledby="academic-publications">
+<h2 id="academic-publications" lang="en">Publications &amp; Presentations</h2>
+<div class="academic-item academic-publication">
+<p><strong>이유찬</strong>, 황윤자 (2026). 반복적 음주 권유 상황에서의 대처 연습을 위한 LLM 기반 대화형 시뮬레이션 설계. <cite>2026 한국디지털콘텐츠학회 추계종합학술대회 및 대학생논문경진대회 발표 논문집</cite>, 515~517쪽.</p>
+<p class="academic-role">제1저자 및 포스터 발표 <a class="academic-link no-print" href="#project/rehearsal">[연구 상세 보기]</a></p>
+</div>
+</section>
+<section aria-labelledby="academic-honors">
+<h2 id="academic-honors" lang="en">Honors &amp; Awards</h2>
+<div class="academic-row">
+<p><strong>DKU아너스 프로그램 선발</strong>, 단국대학교</p>
+<span class="academic-date">2025 ~ 현재</span>
+</div>
+<div class="academic-row">
+<p><strong>Best Practice 공모전 우수상</strong>, 단국대학교 교육혁신원</p>
+<span class="academic-date">2025.08</span>
+</div>
+<div class="academic-row">
+<p><strong>학교폭력 예방 또래상담 우수사례 공모전 최우수상</strong>, 충청북도교육감</p>
+<span class="academic-date">2022.12</span>
+</div>
+</section>
+<section aria-labelledby="academic-teaching">
+<h2 id="academic-teaching" lang="en">Teaching &amp; Counseling Experience</h2>
+<div class="academic-item">
+<div class="academic-row">
+<h3>NEMO 고민메이트와 마인드링커</h3>
+<span class="academic-date">2025.12 ~ 현재</span>
+</div><p class="academic-role">연구팀장</p>
+<p>또래상담자의 역할과 위기 대응 기준 검토, 상담 선호를 반영하는 매칭 기능 개발 참여.</p>
+</div>
+<div class="academic-item">
+<div class="academic-row">
+<h3>국립정신건강센터 영마인드링크 3기</h3>
+<span class="academic-date">2026.05 ~ 2026.11</span>
+</div><p class="academic-role">단국대 죽전팀 팀장</p>
+<p>학생 마음건강 실태조사와 보고서 작성 총괄, 또래 모임 운영.</p>
+</div>
+<div class="academic-item">
+<div class="academic-row">
+<h3>경기공유학교 마음 성장 프로그램</h3>
+<span class="academic-date">2025.07 ~ 2025.10</span>
+</div><p class="academic-role">보조강사</p>
+<p>중학생 정서회복 프로그램의 마지막 회기 수업안 작성 및 직접 진행.</p>
+</div>
+<div class="academic-item">
+<div class="academic-row">
+<h3>서현유스센터 상담심리지원단</h3>
+<span class="academic-date">2025.03 ~ 2025.12</span>
+</div><p class="academic-role">정서멘토</p>
+<p>고등학교 Wee클래스 일대일 정서멘토링과 회기별 기록.</p>
+</div>
+<div class="academic-item">
+<div class="academic-row">
+<h3>은평구 청소년진로직업체험지원센터</h3>
+<span class="academic-date">2024.05 ~ 2024.11</span>
+</div><p class="academic-role">전공멘토</p>
+<p>중고생 대상 상담학 전공강연. 공식 활동 종료 후 2025년 두 차례 추가 출강.</p>
+</div>
+</section>
+<section aria-labelledby="academic-activities">
+<h2 id="academic-activities" lang="en">Academic Activities</h2>
+<div class="academic-item">
+<div class="academic-row">
+<h3>한국대학생심리학회</h3>
+<span class="academic-date">2025.12 ~ 현재</span>
+</div><p class="academic-role">스터디 운영</p>
+<p>대상관계이론과 상담 기술 스터디 개설 및 운영, 상담실습 진행.</p>
+</div>
+<div class="academic-item">
+<div class="academic-row">
+<h3>상담기획학술동아리 PCP</h3>
+<span class="academic-date">2024.02 ~ 2024.11</span>
+</div><p class="academic-role">연구팀원</p>
+<p>집단상담 프로그램 관련 문헌 검토 및 지도자 감독 아래 참여자 평가 보조.</p>
+</div>
+</section>
+</article>
+</div>
+</div>
 <div class="view" id="about">
 <nav class="backbar no-print">
 <button onclick="location.hash=''">[HOME]</button>
@@ -755,20 +778,20 @@
 <header><h2>하는 일</h2></header>
 <div class="work-grid">
 <div class="work">
-<h3>🤝 또래상담과 멘토링</h3>
-<p>말을 잘 꺼내지 않던 학생과는 좋아하는 포켓몬 이야기로 대화를 시작했습니다. 학생이 관심을 보이는 주제로 이야기를 이어가며 평소 생활을 조금씩 알아갔습니다.</p>
+<h3>또래상담과 멘토링</h3>
+<p>학교와 가정에서 아동과 청소년을 만나, 관심사에서 출발해 생활과 고민을 나누었습니다.</p>
 <div class="story-links"><a class="more" href="#project/mentoring">[멘토링 경험 보기]</a></div></div>
 <div class="work">
-<h3>🎤 청소년 강연과 수업</h3>
-<p>은평중, 신도중, 동명여고 등에서 중고생에게 상담학 전공을 소개했습니다. 경기공유학교에서는 중학생 대상 정서회복 수업을 직접 기획하고 진행했습니다.</p>
+<h3>청소년 강연과 수업</h3>
+<p>중고생에게 상담학 전공을 소개하고, 감정과 스트레스 대처를 다루는 수업을 기획해 진행했습니다.</p>
 <div class="story-links"><a class="more" href="#project/career-mentoring">[전공강연 보기]</a><a class="more" href="#project/teaching">[정서회복 수업 보기]</a><a class="more" href="#about/contact">[강연 및 수업 문의]</a></div></div>
 <div class="work">
-<h3>🧩 정신건강 프로그램 기획과 운영</h3>
-<p>처음 만난 학생들도 이야기를 시작할 수 있도록 산책이나 만들기를 곁들인 또래 모임을 운영했습니다. 모집이 어려웠을 때는 다른 대학 운영팀과 홍보 방법을 나눴습니다.</p>
+<h3>정신건강 프로그램 기획과 운영</h3>
+<p>산책이나 만들기를 곁들인 또래 모임을 기획하고, 참여자 모집과 진행자 준비를 맡았습니다.</p>
 </div>
 <div class="work">
-<h3>💻 디지털 정신건강</h3>
-<p>한 번 거절한 뒤에도 음주 권유가 이어지는 상황을 웹에 옮겼습니다. 이용자가 직접 말하고, 상대의 반응을 본 뒤 다시 연습할 수 있게 만들었습니다.</p>
+<h3>디지털 정신건강</h3>
+<p>반복되는 음주 권유에 대처하는 대화형 연습 도구를 설계하고 구현했습니다.</p>
 <div class="story-links"><a class="more" href="#project/rehearsal">[대화 시제품 보기]</a></div></div>
 </div>
 </section>
