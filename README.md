@@ -3,20 +3,21 @@ approval: 미확인
 full_reviewed: false
 last_requested_by: 이유찬
 last_modified_by: Codex
-last_modified_at: '2026-11-28T01:55:03+09:00'
+last_modified_at: '2026-11-29T11:25:44+09:00'
 ---
 
 # 이유찬 프로필
 
-교육 운영과 멘토링, 정신건강 연구와 AI 시제품을 소개하는 개인 사이트입니다.
+교육 운영과 멘토링, 정신건강 연구와 서비스 제작을 소개하는 개인 사이트입니다.
 
-- 홈페이지 https://fiveducks-5lee.github.io/profile/
-- 이력서 https://fiveducks-5lee.github.io/profile/#cv
-- 프로젝트 https://fiveducks-5lee.github.io/profile/#about
-- 활동 상세 예시 https://fiveducks-5lee.github.io/profile/#project/youngmind
+- [이력서](https://fiveducks-5lee.github.io/profile/#cv)
+- [관련 이수 과목](https://fiveducks-5lee.github.io/profile/#courses)
+- [프로젝트와 활동](https://fiveducks-5lee.github.io/profile/#about)
 
-`index.html`과 `assets/`로 구성된 정적 사이트입니다. 기존의 색과 글꼴, 민들레와 반딧불이 효과, 라이트 및 다크 테마를 유지했습니다.
+`index.html`과 `assets/`로 구성된 정적 사이트입니다. 목록은 활동명과 설명 한 줄로 두고, 기간 아래 [상세 보기]로 활동별 상세 화면에 들어갑니다. 관련 이수 과목은 누적 평점 옆 [이수과목 보기]에서 확인합니다.
 
-목록은 활동명과 설명 한 줄로 구성하고, 기간 아래의 상세 보기 링크로 별도 상세 화면에 들어갑니다. 활동별 상세 화면 13개에는 역할, 진행 과정, 결과와 실제 자료를 담았습니다. `#project/youngmind`처럼 주소로 바로 연결할 수 있습니다.
+상세 화면에는 역할과 진행 과정, 결과 및 실제 자료를 담았습니다. 교육 현장 사진에는 본인 외 얼굴과 이름표가 가려진 기존 자료를 사용했습니다. 성적증명서 원본과 개인별 참여 기록은 포함하지 않습니다.
 
-이력서의 PDF 저장 버튼은 브라우저 인쇄 기능을 호출합니다. 현재 버전의 사용자 전체 검토는 미확인입니다.
+연구, 제작 프로젝트, 학회와 스터디를 구분하고 DKU아너스 프로그램은 2025년부터의 선발 이력으로 표시했습니다. 과목은 상담과 심리학, 바이오헬스 인공지능으로 나누고 이번 학기 수강 중인 과목은 따로 표시합니다.
+
+기존 색과 글꼴, 민들레와 반딧불이 효과, 라이트 및 다크 테마를 유지했습니다. 이력서 PDF 저장 버튼은 브라우저 인쇄 기능을 호출합니다. 현재 버전의 사용자 전체 검토는 미확인입니다.
